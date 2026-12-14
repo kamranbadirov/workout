@@ -11,8 +11,10 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="theme-things.css" />
     <link rel="stylesheet" href="theme-gentler.css" />
+    <link rel="stylesheet" href="musclemap.css" />
     <script src="theme.js"></script>
     <script src="exercises.js"></script>
+    <script src="muscles.js"></script>
     <link rel="icon" type="image/png" href="kinetic.png" />
     <link rel="apple-touch-icon" href="kinetic.png" />
 
@@ -49,6 +51,32 @@
 
       <button class="reset-btn" onclick="resetBuilderDone()">Reset session</button>
 
+      <!-- MUSCLE MAP -->
+      <div class="search-section map-section" id="map-section">
+        <div class="tabs map-modes" role="group" aria-label="Map mode">
+          <button type="button" class="tab active" data-map-mode="strengthen" aria-pressed="true">Strengthen</button>
+          <button type="button" class="tab" data-map-mode="stiff" aria-pressed="false">Stiff or sore</button>
+        </div>
+
+        <div class="search-wrap map-search">
+          <input
+            type="text"
+            id="muscle-search"
+            class="search-input"
+            placeholder="find a muscle, e.g. glute med..."
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+          />
+          <div class="map-suggest" id="muscle-suggest"></div>
+        </div>
+
+        <div id="muscle-map"></div>
+
+        <div class="map-panel" id="muscle-panel" aria-live="polite"></div>
+      </div>
+
       <!-- SEARCH (below session) -->
       <div class="search-section">
         <div class="filter-pills" id="filter-pills">
@@ -61,6 +89,7 @@
           <button type="button" class="filter-pill" data-filter="Core">Core</button>
           <button type="button" class="filter-pill" data-filter="Full">Full Body</button>
           <button type="button" class="filter-pill" data-filter="Stability">Stability</button>
+          <button type="button" class="filter-pill" data-filter="Mobility">Mobility</button>
           <button type="button" class="filter-pill" data-filter="Other">Other</button>
         </div>
 
@@ -103,6 +132,7 @@
 
     <script src="cues.js"></script>
     <script src="extras.js"></script>
+    <script src="musclemap.js"></script>
     <script src="builder.js"></script>
     <script src="contact.js"></script>
   </body>

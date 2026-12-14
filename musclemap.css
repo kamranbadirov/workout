@@ -1,0 +1,730 @@
+/* ─── MUSCLE MAP ───────────────────────────────────────────────────────────── */
+
+.mm {
+  --mm-stage: var(--surface);
+  --mm-skin: color-mix(in srgb, var(--text) 13%, var(--mm-stage));
+  --mm-muscle: color-mix(in srgb, var(--accent) 30%, var(--mm-skin));
+  --mm-fibre: color-mix(in srgb, var(--accent) 55%, var(--mm-skin));
+  --mm-cut: var(--mm-stage);
+  --mm-hot: color-mix(in srgb, var(--accent) 58%, var(--mm-skin));
+  --mm-sel: var(--accent);
+  --mm-sel-fibre: color-mix(in srgb, var(--on-accent) 45%, var(--accent));
+  --mm-group: color-mix(in srgb, var(--accent) 62%, var(--mm-skin));
+  --mm-over: color-mix(in srgb, var(--warn) 55%, var(--mm-skin));
+  --mm-over-fibre: var(--warn);
+  --mm-tendon: color-mix(in srgb, var(--text) 17%, var(--mm-stage));
+  --mm-radius: 8px;
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.mm-stage {
+  position: relative;
+  height: min(64vh, 540px);
+  min-height: 380px;
+  background: var(--mm-stage);
+  border: 1px solid var(--line);
+  border-radius: var(--mm-radius);
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: grab;
+  outline: none;
+}
+
+.mm-stage:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.mm.is-zoomed .mm-stage {
+  touch-action: none;
+  cursor: default;
+}
+
+.mm-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mm-floor {
+  fill: var(--text);
+  opacity: 0.07;
+}
+
+.mm-view {
+  pointer-events: none;
+}
+
+.mm-view.is-active {
+  pointer-events: auto;
+}
+
+.mm-skin {
+  fill: var(--mm-skin);
+}
+
+.mm-under {
+  fill: color-mix(in srgb, var(--accent) 9%, var(--mm-skin));
+  stroke: var(--mm-cut);
+  stroke-width: 0.5;
+  pointer-events: none;
+}
+
+.mm.is-deep .mm-under {
+  opacity: 0;
+}
+
+.mm-limb {
+  transition: opacity 0.3s;
+}
+
+.mm.is-trunk .mm-limb {
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.mm-sheen {
+  pointer-events: none;
+}
+
+.mm-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 4.5;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.mm.is-zoomed .mm-surface .mm-hit {
+  pointer-events: stroke;
+}
+
+.mm.is-zoomed.is-deep .mm-surface .mm-hit {
+  pointer-events: none;
+}
+
+.mm.is-zoomed.is-deep .mm-deep .mm-hit {
+  pointer-events: stroke;
+}
+
+.mm-m {
+  cursor: pointer;
+}
+
+.mm-fill {
+  fill: var(--mm-muscle);
+  stroke: var(--mm-cut);
+  stroke-width: 1.1px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  transition: fill 0.18s, opacity 0.25s;
+}
+
+.mm-fibre {
+  fill: none;
+  stroke: var(--mm-fibre);
+  stroke-width: 0.28;
+  stroke-linecap: round;
+  opacity: 0.5;
+  pointer-events: none;
+  transition: stroke 0.18s, opacity 0.25s;
+}
+
+.mm-deco {
+  fill: var(--mm-tendon);
+  stroke: var(--mm-cut);
+  stroke-width: 0.7;
+  pointer-events: none;
+}
+
+.mm-deco-band {
+  fill: color-mix(in srgb, var(--accent) 12%, var(--mm-skin));
+}
+
+.mm-m.is-hot .mm-fill {
+  fill: var(--mm-hot);
+}
+
+.mm-m.is-over .mm-fill {
+  fill: var(--mm-over);
+}
+
+.mm-m.is-over .mm-fibre {
+  stroke: var(--mm-over-fibre);
+}
+
+.mm-m.is-group .mm-fill {
+  fill: var(--mm-group);
+}
+
+.mm-m.is-sel .mm-fill {
+  fill: var(--mm-sel);
+}
+
+.mm-m.is-sel .mm-fibre,
+.mm-m.is-group .mm-fibre {
+  stroke: var(--mm-sel-fibre);
+  opacity: 0.6;
+}
+
+/* Deep muscles: hidden on the surface layer, except as a dashed outline
+   when they are part of the selection. */
+
+.mm-deep .mm-m {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+
+.mm-deep .mm-m.is-sel,
+.mm-deep .mm-m.is-group,
+.mm-deep .mm-m.is-over {
+  opacity: 1;
+}
+
+.mm:not(.is-deep) .mm-deep .mm-m .mm-fill {
+  fill: color-mix(in srgb, var(--accent) 30%, transparent);
+  stroke: var(--text);
+  stroke-width: 1.6px;
+  stroke-dasharray: 4 3;
+}
+
+.mm:not(.is-deep) .mm-deep .mm-m.is-over .mm-fill {
+  fill: color-mix(in srgb, var(--warn) 22%, transparent);
+  stroke: var(--warn);
+}
+
+.mm:not(.is-deep) .mm-deep .mm-m .mm-fibre {
+  opacity: 0;
+}
+
+.mm.is-deep .mm-surface .mm-fills {
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.mm.is-deep .mm-surface .mm-fibre {
+  opacity: 0;
+}
+
+.mm.is-deep .mm-deep .mm-m {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Overlays */
+
+.mm-label {
+  position: absolute;
+  left: 50%;
+  top: 12px;
+  transform: translateX(-50%);
+  max-width: calc(100% - 24px);
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.mm-label.is-hint {
+  background: none;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.mm.is-zoomed .mm-label {
+  top: 52px;
+}
+
+.mm-back {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  padding: 7px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--mm-stage);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+}
+
+.mm.is-zoomed .mm-back {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.mm-back:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.mm-tip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+
+.mm-tip.is-on {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .mm-tip {
+    display: none;
+  }
+}
+
+/* Bar under the stage */
+
+.mm-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.mm-turn {
+  width: 40px;
+  height: 36px;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.mm-turn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.mm-dial {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.mm-dial-text {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.mm-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.mm-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--line-strong);
+  transition: background 0.2s, transform 0.2s;
+}
+
+.mm-dot.is-on {
+  background: var(--accent);
+  transform: scale(1.3);
+}
+
+.mm-layer {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px 0 8px;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.mm-layer-knob {
+  position: relative;
+  width: 26px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--line-strong);
+  transition: background 0.2s;
+}
+
+.mm-layer-knob::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--surface);
+  transition: transform 0.2s;
+}
+
+.mm-layer[aria-pressed="true"] {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.mm-layer[aria-pressed="true"] .mm-layer-knob {
+  background: var(--accent);
+}
+
+.mm-layer[aria-pressed="true"] .mm-layer-knob::after {
+  transform: translateX(10px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mm-fill,
+  .mm-fibre,
+  .mm-deep .mm-m,
+  .mm-back {
+    transition: none;
+  }
+}
+
+/* ─── MAP SECTION ON THE LIBRARY PAGE ──────────────────────────────────────── */
+
+.map-section {
+  margin-bottom: 8px;
+}
+
+.map-modes {
+  margin-bottom: 12px;
+}
+
+.map-search {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.map-suggest {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.map-suggest:empty {
+  display: none;
+}
+
+.map-chip {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.map-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.map-chip.is-over {
+  border-color: color-mix(in srgb, var(--warn) 45%, var(--line));
+  color: var(--warn);
+}
+
+.map-chip.is-over:hover {
+  border-color: var(--warn);
+}
+
+.map-chip-meta {
+  margin-left: 6px;
+  color: var(--muted);
+}
+
+.map-panel {
+  margin-top: 4px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.map-panel-empty {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.map-panel-eyebrow {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.map-panel-name {
+  font-family: "Syne", sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.map-panel-text {
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.map-panel-text b {
+  display: block;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.map-panel-row {
+  margin: 12px 0 4px;
+}
+
+.map-panel-row .map-suggest {
+  margin-top: 6px;
+}
+
+.map-panel-list {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.map-panel-list .result-item:last-child {
+  margin-bottom: 0;
+}
+
+.map-panel-list .result-muscle {
+  max-width: 40%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Gentler */
+
+html[data-theme="gentler"] .mm {
+  --mm-radius: 24px;
+}
+
+html[data-theme="gentler"] .mm-stage {
+  border: none;
+  box-shadow: var(--lift);
+  background: radial-gradient(120% 70% at 50% 20%, var(--surface), color-mix(in srgb, var(--tint) 55%, var(--surface)));
+}
+
+html[data-theme="gentler"] .mm-turn,
+html[data-theme="gentler"] .mm-layer {
+  border: none;
+  border-radius: 999px;
+  box-shadow: var(--lift);
+  font-weight: 700;
+}
+
+html[data-theme="gentler"] .mm-dial-text {
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 14px;
+}
+
+html[data-theme="gentler"] .mm-label {
+  font-weight: 800;
+  letter-spacing: 0;
+  font-size: 14px;
+}
+
+html[data-theme="gentler"] .mm-label.is-hint {
+  font-weight: 600;
+}
+
+html[data-theme="gentler"] .mm-back {
+  border: none;
+  box-shadow: var(--lift);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+html[data-theme="gentler"] .map-chip {
+  border: none;
+  box-shadow: var(--lift);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+html[data-theme="gentler"] .map-chip.is-over {
+  background: var(--warn-surface);
+  box-shadow: none;
+}
+
+html[data-theme="gentler"] .map-panel {
+  border: none;
+  border-radius: 24px;
+  box-shadow: var(--lift);
+  padding: 18px;
+}
+
+html[data-theme="gentler"] .map-panel-eyebrow,
+html[data-theme="gentler"] .map-panel-text b {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[data-theme="gentler"] .map-panel-name {
+  font-family: var(--round);
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--text);
+}
+
+html[data-theme="gentler"] .map-panel-text {
+  font-weight: 600;
+}
+
+html[data-theme="gentler"] .map-panel-list {
+  border-top: none;
+  padding-top: 4px;
+}
+
+html[data-theme="gentler"] .map-panel-list .result-item {
+  background: var(--bg);
+}
+
+/* Things */
+
+html[data-theme="things"] .mm {
+  --mm-stage: var(--mist);
+  --mm-radius: 12px;
+}
+
+html[data-theme="things"] .mm-stage {
+  border: none;
+}
+
+html[data-theme="things"] .mm-turn,
+html[data-theme="things"] .mm-layer {
+  border: none;
+  background: var(--mist);
+  border-radius: 8px;
+  color: var(--accent);
+}
+
+html[data-theme="things"] .mm-layer {
+  color: var(--text);
+}
+
+html[data-theme="things"] .mm-dial-text {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[data-theme="things"] .mm-label {
+  letter-spacing: 0;
+  font-weight: 600;
+}
+
+html[data-theme="things"] .mm-back {
+  border: none;
+  background: var(--surface);
+  color: var(--accent);
+  letter-spacing: 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+html[data-theme="things"] .map-chip {
+  border: none;
+  background: var(--mist);
+  border-radius: 7px;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+html[data-theme="things"] .map-chip.is-over {
+  background: var(--warn-surface);
+}
+
+html[data-theme="things"] .map-panel {
+  border: none;
+  padding: 4px 0 0;
+  background: transparent;
+}
+
+html[data-theme="things"] .map-panel-eyebrow,
+html[data-theme="things"] .map-panel-text b {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[data-theme="things"] .map-panel-name {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+html[data-theme="things"] .map-panel-list {
+  padding-top: 4px;
+}

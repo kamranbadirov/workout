@@ -14,6 +14,8 @@ Born out of frustration with the choice paralysis of today's fitness apps — wh
 | Premade | `premade.html` | The weekly program, one tab for each day. Tick exercises off, add your own, remove or reorder them. |
 | Plans | `plans.html` | Past plans, read-only. |
 
+The Library page has a muscle map. Drag the body sideways, or use the arrows, to turn it between front, right side, back and left side. Tap an area to zoom in, then tap a muscle. In **Strengthen** mode the page lists moves that make that muscle stronger and shows which muscles often take over its job. In **Stiff or sore** mode a tap picks the muscle and the deep muscles under it, and the page lists moves that ease them. The **Deep layer** switch shows the muscles under the surface. You can also find a muscle by name.
+
 Each exercise can show a short form cue and links to a YouTube search for its form. A stopwatch keeps running while you move between pages.
 
 ## Run it
@@ -38,7 +40,9 @@ Three themes: Gentler (the default), Kinetic and Things. Pick one in the header.
 
 | File | Contents |
 |------|----------|
-| `exercises.js` | The exercise list for the library. |
+| `exercises.js` | The exercise list for the library. `works` and `eases` tag each exercise with muscle ids. |
+| `muscles.js` | The 45 muscles of the map: names, what each does, signs it is weak, which muscles take over. |
+| `musclemap.js`, `musclemap.css` | The muscle map: the body art, turning, zoom and taps. |
 | `cues.js` | Form cues by exercise name. |
 | `script.js` | The weekly program and the Premade page. |
 | `builder.js` | The Library page. |
