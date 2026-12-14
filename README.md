@@ -44,6 +44,8 @@ Three themes: Gentler (the default), Kinetic and Things. Pick one in the header.
 | `muscles.js` | The 45 muscles of the map: names, what each does, signs it is weak, which muscles take over. |
 | `musclemap.js`, `musclemap.css` | The muscle map: the body art, turning, zoom and taps. |
 | `cues.js` | Form cues by exercise name. |
+| `exercise-images.js` | Start and end pictures by exercise name: free-exercise-db photos, loaded from GitHub, or line figures. |
+| `exercise-figures.js` | Draws the line figures from joint angles. |
 | `script.js` | The weekly program and the Premade page. |
 | `builder.js` | The Library page. |
 | `routines.js`, `stability.js` | The Routines page. |

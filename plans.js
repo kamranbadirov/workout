@@ -148,7 +148,7 @@ window.PLANS = [
         var rows = ph.exercises
           .map(function (ex) {
             return (
-              '<div class="plan-row"><div class="plan-row-head"><span class="plan-row-name">' + esc(ex[0]) +
+              '<div class="plan-row"><div class="plan-row-head"><span class="plan-row-name">' + esc(ex[0]) + exercisePeek(ex[0]) +
               '</span><span class="plan-row-spec">' + esc(ex[1]) + "</span></div>" +
               (ex[2] ? '<div class="plan-row-note">' + esc(ex[2]) + "</div>" : "") + "</div>"
             );

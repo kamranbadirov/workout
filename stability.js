@@ -326,7 +326,7 @@ function previousHtml() {
   var items = routine.previous.map(function(ex) {
     return '<div class="ex ex-previous">'
       + '<div class="ex-head">'
-      + '<span class="ex-name">' + ex.name + '</span>'
+      + '<span class="ex-name">' + ex.name + exercisePeek(ex.name) + '</span>'
       + '<span class="ex-spec">' + ex.spec + '</span>'
       + '</div>'
       + (ex.notes ? '<div class="ex-notes">' + ex.notes + '</div>' : '')
