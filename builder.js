@@ -25,6 +25,7 @@ var PILL_MAP = {
   Core: ["Core"],
   Full: ["Full Body"],
   Stability: ["Stability"],
+  Mobility: ["Mobility"],
   Other: ["Full Body", "Cardio", "Rehab"],
 };
 
@@ -398,12 +399,234 @@ function updateClock() {
     String(now.getMinutes()).padStart(2, "0");
 }
 
+// ─── Muscle map ───────────────────────────────────────────────────────────────
+
+var mapMode = "strengthen";
+var muscleMap = null;
+var mapSelection = null;
+
+function escapeHtml(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function muscleData(id) {
+  var base = window.MuscleMap ? window.MuscleMap.info(id) : null;
+  var extra = (window.MUSCLES && window.MUSCLES[id]) || {};
+  if (!base) return null;
+  return {
+    id: id,
+    name: base.name,
+    region: base.region,
+    layer: base.layer,
+    aka: Array.isArray(extra.aka) ? extra.aka : [],
+    does: extra.does || "",
+    weakSigns: extra.weakSigns || "",
+    takesOver: Array.isArray(extra.takesOver) ? extra.takesOver : [],
+  };
+}
+
+function findMuscles(q) {
+  q = q.toLowerCase().trim();
+  if (!q || !window.MuscleMap) return [];
+  var scored = [];
+  window.MuscleMap.list().forEach(function (m) {
+    var d = muscleData(m.id);
+    var names = [d.name, m.id.replace(/-/g, " ")].concat(d.aka);
+    var best = -1;
+    names.forEach(function (n) {
+      n = String(n).toLowerCase();
+      var i = n.indexOf(q);
+      if (i === -1) return;
+      var score = n === q ? 3 : i === 0 ? 2 : 1;
+      if (score > best) best = score;
+    });
+    if (best > -1) scored.push({ m: d, score: best });
+  });
+  scored.sort(function (a, b) {
+    return b.score - a.score || a.m.name.localeCompare(b.m.name);
+  });
+  return scored.slice(0, 6).map(function (s) {
+    return s.m;
+  });
+}
+
+function exercisesFor(ids, field) {
+  var seen = {};
+  var out = [];
+  ids.forEach(function (id) {
+    (window.EXERCISES || []).forEach(function (ex) {
+      var tags = Array.isArray(ex[field]) ? ex[field] : [];
+      var at = tags.indexOf(id);
+      if (at === -1 || seen[ex.name]) return;
+      seen[ex.name] = true;
+      out.push({ ex: ex, id: id, main: at === 0 });
+    });
+  });
+  if (field === "works") {
+    out.sort(function (a, b) {
+      return (b.main ? 1 : 0) - (a.main ? 1 : 0);
+    });
+  }
+  return out;
+}
+
+function shortName(id) {
+  var d = muscleData(id);
+  var short = d.aka.filter(function (a) {
+    return a.length <= 12;
+  })[0];
+  return short || d.name.replace(/\s*\(.*\)$/, "");
+}
+
+function chipsHtml(ids, cls) {
+  return ids
+    .map(function (id) {
+      var d = muscleData(id);
+      if (!d) return "";
+      return '<button type="button" class="map-chip ' + (cls || "") + '" data-muscle="' + id + '">' + escapeHtml(d.name) + "</button>";
+    })
+    .join("");
+}
+
+function renderMusclePanel() {
+  var el = document.getElementById("muscle-panel");
+  if (!el) return;
+  if (!mapSelection) {
+    el.innerHTML =
+      '<div class="map-panel-empty">' +
+      (mapMode === "stiff"
+        ? "Turn the body to the stiff spot, tap the area, then tap the spot. You get the muscles under it, surface and deep, and moves that ease them."
+        : "Tap an area of the body, then tap a muscle. Or type its name above. You get moves that make it stronger.") +
+      "</div>";
+    return;
+  }
+
+  var d = muscleData(mapSelection.id);
+  var ids = mapSelection.ids;
+  var html = '<div class="map-panel-eyebrow">' + escapeHtml(window.MuscleMap.regions[d.region] || d.region) + " · " + (d.layer === "deep" ? "deep" : "surface") + "</div>";
+  html += '<div class="map-panel-name">' + escapeHtml(d.name) + "</div>";
+  if (d.does) html += '<p class="map-panel-text"><b>What it does</b>' + escapeHtml(d.does) + "</p>";
+  if (mapMode === "strengthen" && d.weakSigns) html += '<p class="map-panel-text"><b>Signs it is weak</b>' + escapeHtml(d.weakSigns) + "</p>";
+
+  if (mapMode === "strengthen" && d.takesOver.length) {
+    html += '<div class="map-panel-row"><div class="map-panel-text"><b>Often takes over</b>Keep these quiet while you train it.</div><div class="map-suggest">' + chipsHtml(d.takesOver, "is-over") + "</div></div>";
+  }
+  if (mapMode === "stiff" && ids.length > 1) {
+    html += '<div class="map-panel-row"><div class="map-panel-text"><b>Also under this spot</b></div><div class="map-suggest">' + chipsHtml(ids.slice(1)) + "</div></div>";
+  }
+
+  var field = mapMode === "stiff" ? "eases" : "works";
+  var list = exercisesFor(ids, field);
+  html += '<div class="map-panel-list">';
+  if (!list.length) {
+    html += '<div class="results-empty">no ' + (mapMode === "stiff" ? "stretches or releases" : "strength moves") + " tagged for this muscle yet</div>";
+  } else {
+    html += '<div class="results-count">' + list.length + (mapMode === "stiff" ? " moves that ease it" : " moves that strengthen it") + " · tap to add</div>";
+    list.forEach(function (row, i) {
+      var badge = mapMode === "stiff" && ids.length > 1 ? shortName(row.id) : [].concat(row.ex.muscle)[0];
+      html +=
+        '<div class="result-item" data-map-ex="' + i + '">' +
+        '<span class="result-name">' + escapeHtml(row.ex.name) + videoLink(row.ex.name) + "</span>" +
+        '<span class="result-muscle">' + escapeHtml(String(badge || "").toUpperCase()) + "</span>" +
+        '<button class="result-add" aria-label="add">+</button>' +
+        "</div>";
+    });
+  }
+  html += "</div>";
+  el.innerHTML = html;
+
+  el.querySelectorAll("[data-map-ex]").forEach(function (row) {
+    row.addEventListener("click", function () {
+      addToSession(list[+row.dataset.mapEx].ex);
+      row.classList.add("is-added");
+    });
+  });
+  el.querySelectorAll("[data-muscle]").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      muscleMap.show(chip.dataset.muscle);
+    });
+  });
+}
+
+function renderMuscleSuggest() {
+  var input = document.getElementById("muscle-search");
+  var box = document.getElementById("muscle-suggest");
+  var hits = findMuscles(input.value);
+  box.innerHTML = hits
+    .map(function (m) {
+      return (
+        '<button type="button" class="map-chip" data-muscle="' + m.id + '">' + escapeHtml(m.name) +
+        '<span class="map-chip-meta">' + escapeHtml(window.MuscleMap.regions[m.region] || "") + "</span></button>"
+      );
+    })
+    .join("");
+  box.querySelectorAll("[data-muscle]").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      pickMuscle(chip.dataset.muscle);
+    });
+  });
+  return hits;
+}
+
+function pickMuscle(id) {
+  var input = document.getElementById("muscle-search");
+  input.value = "";
+  renderMuscleSuggest();
+  input.blur();
+  muscleMap.show(id);
+}
+
+function setMapMode(mode) {
+  mapMode = mode;
+  document.querySelectorAll("[data-map-mode]").forEach(function (btn) {
+    var on = btn.dataset.mapMode === mode;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  if (muscleMap) muscleMap.setMode(mode);
+  renderMusclePanel();
+}
+
+function initMuscleMap() {
+  var host = document.getElementById("muscle-map");
+  if (!host || !window.MuscleMap) return;
+  muscleMap = window.MuscleMap.mount(host, {
+    mode: mapMode,
+    onSelect: function (sel) {
+      mapSelection = sel;
+      renderMusclePanel();
+    },
+  });
+
+  document.querySelectorAll("[data-map-mode]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setMapMode(btn.dataset.mapMode);
+    });
+  });
+
+  var input = document.getElementById("muscle-search");
+  input.addEventListener("input", renderMuscleSuggest);
+  input.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    var hits = findMuscles(input.value);
+    if (hits.length) pickMuscle(hits[0].id);
+  });
+
+  renderMusclePanel();
+}
+
 // ─── Init ─────────────────────────────────────────────────────────────────────
 
 loadSession();
 renderResults();
 renderSession();
 updateBuilderProgress();
+initMuscleMap();
 updateClock();
 setInterval(updateClock, 10000);
 
