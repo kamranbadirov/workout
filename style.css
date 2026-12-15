@@ -1121,6 +1121,210 @@ html[data-theme="kinetic"] .logo {
   opacity: 0.5;
 }
 
+.ex-links {
+  white-space: nowrap;
+}
+
+.ex-peek {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin: -4px 0 -4px 8px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--muted);
+  vertical-align: middle;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ex-peek::after {
+  content: "";
+  position: absolute;
+  inset: -5px -4px;
+}
+
+.ex-peek:hover,
+.ex-peek:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+  outline: none;
+}
+
+.ex-peek + .ex-video {
+  margin-left: 8px;
+}
+
+.ex.done .ex-peek {
+  opacity: 0.5;
+}
+
+.ex-card {
+  width: min(440px, calc(100vw - 32px));
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.ex-card::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.ex-card[open] {
+  animation: ex-card-in 0.16s ease-out;
+}
+
+@keyframes ex-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.ex-card-body {
+  padding: 14px 16px 16px;
+}
+
+.ex-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.ex-card-title {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  padding-top: 6px;
+}
+
+.ex-card-close {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  margin: -4px -8px 0 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ex-card-close:hover,
+.ex-card-close:focus-visible {
+  color: var(--text);
+  background: var(--line);
+  outline: none;
+}
+
+.ex-card-frames {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.ex-card-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.ex-card-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ex-card-svg {
+  background: transparent;
+  color: var(--text);
+}
+
+.ex-card-drawing {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ex-card-frame figcaption {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ex-card-cue {
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.ex-card-video {
+  display: inline-block;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.ex-card-video:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 520px) {
+  .ex-card {
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0;
+    border-radius: 14px 14px 0 0;
+    border-bottom: none;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .ex-card[open] {
+    animation-name: ex-card-up;
+  }
+
+  @keyframes ex-card-up {
+    from {
+      transform: translateY(40px);
+      opacity: 0.4;
+    }
+  }
+}
+
 .routine-last {
   display: block;
   margin-top: 2px;

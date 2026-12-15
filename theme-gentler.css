@@ -647,3 +647,38 @@ html[data-theme="gentler"][data-mode="dark"] .landing-card:nth-child(2) {
 html[data-theme="gentler"][data-mode="dark"] .routine-cell:nth-child(4n + 4) .routine-card {
   background: #352a17;
 }
+
+html[data-theme="gentler"] .ex-card {
+  border: none;
+  border-radius: 24px;
+  box-shadow: var(--lift), 0 24px 60px rgba(40, 20, 100, 0.22);
+}
+html[data-theme="gentler"] .ex-card::backdrop {
+  background: rgba(45, 37, 65, 0.45);
+}
+html[data-theme="gentler"] .ex-card-frame {
+  border-radius: 16px;
+  border-color: var(--line);
+}
+html[data-theme="gentler"] .ex-card-title {
+  font-weight: 800;
+}
+html[data-theme="gentler"] .ex-card-frame figcaption {
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  text-transform: none;
+  letter-spacing: 0;
+}
+html[data-theme="gentler"] .ex-card-svg {
+  background: var(--tint);
+}
+html[data-theme="gentler"] .ex-peek {
+  border-color: var(--line-strong);
+  background: var(--surface);
+}
+@media (max-width: 520px) {
+  html[data-theme="gentler"] .ex-card {
+    border-radius: 24px 24px 0 0;
+  }
+}

@@ -580,3 +580,32 @@ html[data-theme="things"][data-mode="dark"] .theme-switch button.active {
 html[data-theme="things"][data-mode="dark"] .ex-previous .ex-notes {
   color: #6e6e73;
 }
+
+html[data-theme="things"] .ex-card {
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+html[data-theme="things"] .ex-card::backdrop {
+  background: rgba(0, 0, 0, 0.3);
+}
+html[data-theme="things"] .ex-card-frame {
+  border-radius: 10px;
+}
+html[data-theme="things"] .ex-card-frame figcaption {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+html[data-theme="things"] .ex-card-svg {
+  background: var(--mist);
+}
+html[data-theme="things"][data-mode="dark"] .ex-card {
+  background: #2c2c2e;
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.08), 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+@media (max-width: 520px) {
+  html[data-theme="things"] .ex-card {
+    border-radius: 14px 14px 0 0;
+  }
+}
