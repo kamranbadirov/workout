@@ -209,3 +209,72 @@
     mountTimer();
   }
 })();
+
+(function () {
+  var toastEl = null;
+  var toastTimer = null;
+
+  window.showToast = function (message, undo) {
+    if (!toastEl) {
+      toastEl = document.createElement("div");
+      toastEl.className = "toast";
+      toastEl.setAttribute("role", "status");
+      toastEl.setAttribute("aria-live", "polite");
+      document.body.appendChild(toastEl);
+    }
+    clearTimeout(toastTimer);
+    toastEl.innerHTML = '<span class="toast-text"></span>';
+    toastEl.querySelector(".toast-text").textContent = message;
+    if (undo) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "toast-undo";
+      btn.textContent = "Undo";
+      btn.addEventListener("click", function () {
+        hide();
+        undo();
+      });
+      toastEl.appendChild(btn);
+    }
+    toastEl.classList.add("is-on");
+    toastTimer = setTimeout(hide, undo ? 5000 : 2500);
+  };
+
+  function hide() {
+    clearTimeout(toastTimer);
+    if (toastEl) toastEl.classList.remove("is-on");
+  }
+
+  window.askConfirm = function (opts) {
+    return new Promise(function (resolve) {
+      var dlg = document.createElement("dialog");
+      dlg.className = "ex-card confirm-sheet";
+      dlg.innerHTML =
+        '<div class="ex-card-body">' +
+        '<h2 class="ex-card-title confirm-title"></h2>' +
+        '<p class="confirm-text"></p>' +
+        '<div class="confirm-actions">' +
+        '<button type="button" class="confirm-btn" data-answer="no"></button>' +
+        '<button type="button" class="confirm-btn confirm-yes" data-answer="yes"></button>' +
+        "</div></div>";
+      dlg.querySelector(".confirm-title").textContent = opts.title;
+      dlg.querySelector(".confirm-text").textContent = opts.text || "";
+      dlg.querySelector('[data-answer="no"]').textContent = opts.cancel || "Cancel";
+      dlg.querySelector('[data-answer="yes"]').textContent = opts.confirm || "OK";
+      var answer = false;
+      dlg.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-answer]");
+        if (e.target !== dlg && !btn) return;
+        answer = !!btn && btn.dataset.answer === "yes";
+        dlg.close();
+      });
+      dlg.addEventListener("close", function () {
+        dlg.remove();
+        resolve(answer);
+      });
+      document.body.appendChild(dlg);
+      dlg.showModal();
+      dlg.querySelector('[data-answer="no"]').focus();
+    });
+  };
+})();
