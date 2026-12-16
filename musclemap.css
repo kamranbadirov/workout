@@ -237,10 +237,8 @@
   pointer-events: none;
 }
 
-.mm-label.is-hint {
-  background: none;
-  color: var(--muted);
-  font-weight: 400;
+.mm-label[hidden] {
+  display: none;
 }
 
 .mm.is-zoomed .mm-label {
@@ -588,10 +586,6 @@ html[data-theme="gentler"] .mm-label {
   font-weight: 800;
   letter-spacing: 0;
   font-size: 14px;
-}
-
-html[data-theme="gentler"] .mm-label.is-hint {
-  font-weight: 600;
 }
 
 html[data-theme="gentler"] .mm-back {

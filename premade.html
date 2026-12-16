@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kinetic</title>
+    <title>Kinetic — Weekly program</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@700;800&display=swap" />
@@ -18,36 +18,64 @@
   </head>
   <body>
     <header>
-      <a href="index.html" class="back-btn">←</a>
-      <button type="button" class="logo" id="app-title" data-mode-toggle title="Toggle dark mode">Kinetic</button>
+      <a href="index.html" class="back-btn" aria-label="Back">←</a>
+      <div class="header-title">
+        <a href="index.html" class="logo" aria-label="Kinetic home">Kinetic</a>
+        <h1 class="page-name">Weekly program</h1>
+      </div>
       <div class="header-end">
-        <div class="theme-switch" role="group" aria-label="Theme">
-          <button type="button" data-theme-option="gentler">Gentler</button>
-          <button type="button" data-theme-option="kinetic">Kinetic</button>
-          <button type="button" data-theme-option="things">Things</button>
-        </div>
+        <button type="button" class="mode-toggle" data-mode-toggle aria-label="Dark mode"></button>
         <div id="clock">--:--</div>
       </div>
     </header>
 
-    <div class="container">
-      <div class="slot-label" id="slot-label">detecting slot...</div>
-      <div class="slot-title" id="slot-title">—</div>
+    <div class="container program-page">
+      <div class="tabs" id="tab-container" role="group" aria-label="Day"></div>
 
-      <div class="tabs" id="tab-container"></div>
+      <p class="rest-note hidden" id="rest-note" role="status"></p>
 
-      <div class="progress-wrap">
-        <div class="progress-bar">
-          <div class="progress-fill" id="prog-fill" style="width: 0%"></div>
+      <section id="program-block" class="session-block program-block" aria-labelledby="slot-label">
+        <div class="progress-wrap session-head">
+          <div class="session-head-row">
+            <h2 class="session-title" id="slot-label">&nbsp;</h2>
+            <span class="progress-text" id="prog-text">0 / 0 done</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="prog-fill" style="width: 0%"></div>
+          </div>
+          <div class="session-actions">
+            <button type="button" class="session-action session-edit" id="program-edit" onclick="toggleEdit()" aria-expanded="false" aria-controls="program-add">Edit</button>
+            <button type="button" class="session-action" id="program-untick" onclick="untickAll()">Untick all</button>
+          </div>
         </div>
-        <div class="progress-text" id="prog-text">0 / 0 done</div>
-      </div>
 
-      <div id="exercise-list"></div>
+        <div id="exercise-list"></div>
+
+        <div id="program-add" class="session-add hidden">
+          <div class="session-divider">Add exercises</div>
+          <div class="search-wrap">
+            <input
+              type="search"
+              id="add-ex-search"
+              class="search-input"
+              placeholder="search the library..."
+              aria-label="Search the library"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+              oninput="renderAddResults()"
+            />
+          </div>
+          <div id="add-ex-results" class="search-results"></div>
+          <div class="program-restore hidden" id="program-restore">
+            <button type="button" class="session-action session-restore" onclick="restoreOriginal()">Restore the original day</button>
+          </div>
+          <button type="button" class="session-action session-done-bottom" onclick="setEditing(false)">Done editing</button>
+        </div>
+      </section>
 
       <div id="avoid-section"></div>
-
-      <button class="reset-btn" onclick="resetDone()">Reset session</button>
     </div>
 
     <button class="contact-btn" onclick="openContact()">Contact</button>

@@ -1,5 +1,6 @@
 // ─── State ────────────────────────────────────────────────────────────────────
 
+var SESSION_NAME = "Custom session";
 var currentFilter = "All";
 var searchQuery = "";
 
@@ -13,21 +14,42 @@ var TODAY = new Date().toISOString().slice(0, 10);
 var BUILDER_DONE_KEY = "knee-builder-done-" + TODAY;
 var doneState = JSON.parse(localStorage.getItem(BUILDER_DONE_KEY) || "{}");
 
-// ─── Muscle pill → actual muscle group mapping ────────────────────────────────
+// ─── Tags ─────────────────────────────────────────────────────────────────────
 
-var PILL_MAP = {
-  All: null,
-  Chest: ["Chest"],
-  Back: ["Back"],
-  Shoulders: ["Shoulders"],
-  Arms: ["Biceps", "Triceps", "Forearms"],
-  Legs: ["Quadriceps", "Hamstrings", "Glutes", "Calves"],
-  Core: ["Core"],
-  Full: ["Full Body"],
-  Stability: ["Stability"],
-  Mobility: ["Mobility"],
-  Other: ["Full Body", "Cardio", "Rehab"],
+var TAGS = ["All", "Chest", "Back", "Shoulders", "Arms", "Legs", "Core", "Full body", "Cardio", "Stability", "Mobility", "Rehab"];
+
+var TAG_OF = {
+  Chest: "Chest",
+  Back: "Back",
+  Shoulders: "Shoulders",
+  Biceps: "Arms",
+  Triceps: "Arms",
+  Forearms: "Arms",
+  Quadriceps: "Legs",
+  Hamstrings: "Legs",
+  Glutes: "Legs",
+  Calves: "Legs",
+  Core: "Core",
+  "Full Body": "Full body",
+  Cardio: "Cardio",
+  Stability: "Stability",
+  Mobility: "Mobility",
+  Rehab: "Rehab",
 };
+
+function tagsFor(ex) {
+  var out = [];
+  [].concat(ex.muscle).forEach(function (m) {
+    var tag = TAG_OF[m] || m;
+    if (tag && out.indexOf(tag) === -1) out.push(tag);
+  });
+  return out;
+}
+
+function shownTag(ex) {
+  var tags = tagsFor(ex);
+  return tags.indexOf(currentFilter) !== -1 ? currentFilter : tags[0];
+}
 
 // ─── Persistence ──────────────────────────────────────────────────────────────
 
@@ -46,57 +68,140 @@ function saveDoneState() {
   localStorage.setItem(BUILDER_DONE_KEY, JSON.stringify(doneState));
 }
 
+function doneKey(id) {
+  return "builder-" + id;
+}
+
+function refreshAll(holdTools) {
+  var anchor = document.getElementById("map-section");
+  var before = anchor.getBoundingClientRect().top;
+  saveSession();
+  saveDoneState();
+  renderSession();
+  updateBuilderProgress();
+  paintCounts();
+  var shift = anchor.getBoundingClientRect().top - before;
+  if (holdTools && shift) window.scrollBy(0, shift);
+}
+
 // ─── Filter + Search ──────────────────────────────────────────────────────────
 
+var shownResults = [];
+
 function getFilteredExercises() {
-  var muscles = PILL_MAP[currentFilter];
   var q = searchQuery.toLowerCase().trim();
   return window.EXERCISES.filter(function (ex) {
-    var groups = [].concat(ex.muscle);
-    var muscleMatch = !muscles || groups.some(function (g) { return muscles.indexOf(g) !== -1; });
+    var tagMatch = currentFilter === "All" || tagsFor(ex).indexOf(currentFilter) !== -1;
     var nameMatch = !q || ex.name.toLowerCase().indexOf(q) !== -1;
-    return muscleMatch && nameMatch;
+    return tagMatch && nameMatch;
   });
 }
 
-function badgeFor(groups, wanted) {
-  groups = [].concat(groups);
-  var hit = wanted && groups.find(function (g) { return wanted.indexOf(g) !== -1; });
-  return hit || groups[0];
+function countInSession(name) {
+  return session.filter(function (s) {
+    return s.name === name;
+  }).length;
+}
+
+function addMarkHtml(name) {
+  var n = countInSession(name);
+  return n ? "✓ " + n : "+";
+}
+
+function resultRowHtml(ex, idx, extra) {
+  var n = countInSession(ex.name);
+  var tag = shownTag(ex);
+  return (
+    '<div class="result-item' + (n ? " is-in" : "") + '" data-idx="' + idx + '" data-name="' + escapeHtml(ex.name) + '">' +
+    '<span class="result-main"><span class="result-name">' + escapeHtml(ex.name) + "</span>" +
+    '<span class="result-meta">' +
+    (tag ? '<button type="button" class="result-tag" data-tag="' + escapeHtml(tag) + '" aria-label="Show all ' + escapeHtml(tag) + ' exercises">' + escapeHtml(tag) + "</button>" : "") +
+    (extra ? '<span class="result-for">' + escapeHtml(extra) + "</span>" : "") +
+    "</span></span>" +
+    videoLink(ex.name) +
+    '<button type="button" class="result-add" aria-label="Add ' + escapeHtml(ex.name) + " to " + SESSION_NAME + '">' + addMarkHtml(ex.name) + "</button>" +
+    "</div>"
+  );
+}
+
+function paintCounts() {
+  document.querySelectorAll(".library .result-item[data-name]").forEach(function (row) {
+    var name = row.getAttribute("data-name");
+    var n = countInSession(name);
+    row.classList.toggle("is-in", n > 0);
+    var mark = row.querySelector(".result-add");
+    if (mark) mark.textContent = addMarkHtml(name);
+  });
+}
+
+function bindResultRows(container, list) {
+  container.onclick = function (e) {
+    var tagBtn = e.target.closest(".result-tag");
+    if (tagBtn) {
+      e.stopPropagation();
+      setFilter(tagBtn.dataset.tag, true);
+      return;
+    }
+    if (e.target.closest(".ex-links")) return;
+    var row = e.target.closest(".result-item[data-idx]");
+    if (!row || !container.contains(row)) return;
+    addToSession(list()[+row.dataset.idx]);
+  };
 }
 
 function renderResults() {
-  var results = getFilteredExercises();
+  shownResults = getFilteredExercises();
   var el = document.getElementById("search-results");
 
-  if (results.length === 0) {
-    el.innerHTML = '<div class="results-empty">no exercises found</div>';
+  if (shownResults.length === 0) {
+    el.innerHTML = '<div class="results-empty">No exercises found</div>';
     return;
   }
 
-  var html =
-    '<div class="results-count">' + results.length + " exercises</div>";
-  results.forEach(function (ex) {
-    html +=
-      '<div class="result-item" onclick="addToSession(' +
-      JSON.stringify(ex).replace(/"/g, "&quot;") +
-      ')">' +
-      '<span class="result-name">' +
-      ex.name +
-      videoLink(ex.name) +
-      "</span>" +
-      '<span class="result-muscle">' +
-      badgeFor(ex.muscle, PILL_MAP[currentFilter]).toUpperCase() +
-      "</span>" +
-      '<button class="result-add" aria-label="add">+</button>' +
-      "</div>";
+  var html = '<div class="results-count">' + shownResults.length + " exercises</div>";
+  shownResults.forEach(function (ex, i) {
+    html += resultRowHtml(ex, i);
   });
   el.innerHTML = html;
+}
+
+function renderPills() {
+  var box = document.getElementById("filter-pills");
+  box.innerHTML = TAGS.map(function (tag) {
+    var on = tag === currentFilter;
+    return (
+      '<button type="button" class="filter-pill' + (on ? " active" : "") + '" data-filter="' + escapeHtml(tag) +
+      '" aria-pressed="' + (on ? "true" : "false") + '">' + escapeHtml(tag) + "</button>"
+    );
+  }).join("");
+  paintPillFade();
+}
+
+function setFilter(tag, jump) {
+  currentFilter = tag;
+  renderPills();
+  renderResults();
+  var active = document.querySelector("#filter-pills .filter-pill.active");
+  if (active) active.scrollIntoView({ block: "nearest", inline: "nearest" });
+  if (jump) document.getElementById("browse-section").scrollIntoView({ behavior: smoothScroll(), block: "start" });
+}
+
+function paintPillFade() {
+  var box = document.getElementById("filter-pills");
+  var wrap = document.getElementById("filter-pills-wrap");
+  var max = box.scrollWidth - box.clientWidth;
+  wrap.classList.toggle("can-left", box.scrollLeft > 2);
+  wrap.classList.toggle("can-right", box.scrollLeft < max - 2);
+}
+
+function smoothScroll() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 }
 
 // ─── Session add ──────────────────────────────────────────────────────────────
 
 function addToSession(ex) {
+  if (!ex) return;
   var item = {
     id: nextId++,
     name: ex.name,
@@ -105,9 +210,14 @@ function addToSession(ex) {
     spec: ex.spec,
   };
   session.push(item);
-  saveSession();
-  renderSession();
-  updateBuilderProgress();
+  refreshAll(true);
+  showToast("Added to " + SESSION_NAME, function () {
+    session = session.filter(function (s) {
+      return s.id !== item.id;
+    });
+    delete doneState[doneKey(item.id)];
+    refreshAll(true);
+  });
 }
 
 // ─── Spec editing ─────────────────────────────────────────────────────────────
@@ -124,6 +234,10 @@ function editSpec(id) {
   var input = document.createElement("input");
   input.className = "spec-edit-input";
   input.value = item.spec;
+  input.setAttribute("aria-label", "Sets and reps for " + item.name);
+  input.addEventListener("click", function (e) {
+    e.stopPropagation();
+  });
 
   function commit() {
     var val = input.value.trim();
@@ -153,129 +267,156 @@ function editSpec(id) {
 // ─── Done toggle ──────────────────────────────────────────────────────────────
 
 function toggleDone(id) {
-  var key = "builder-" + id;
+  var key = doneKey(id);
   doneState[key] = !doneState[key];
   saveDoneState();
   var exEl = document.getElementById("ex-builder-" + id);
-  if (exEl) exEl.classList.toggle("done", doneState[key]);
+  if (exEl) {
+    exEl.classList.toggle("done", doneState[key]);
+    var btn = exEl.querySelector(".ex-done-btn");
+    if (btn) btn.setAttribute("aria-pressed", doneState[key] ? "true" : "false");
+  }
   updateBuilderProgress();
 }
 
-// ─── Delete from session ──────────────────────────────────────────────────────
+// ─── Remove from session ──────────────────────────────────────────────────────
 
 function deleteSessionItem(id) {
-  session = session.filter(function (s) {
-    return s.id !== id;
+  var at = session.findIndex(function (s) {
+    return s.id === id;
   });
-  delete doneState["builder-" + id];
-  saveDoneState();
-  saveSession();
-  renderSession();
-  updateBuilderProgress();
+  if (at === -1) return;
+  var item = session[at];
+  var wasDone = !!doneState[doneKey(id)];
+  session.splice(at, 1);
+  delete doneState[doneKey(id)];
+  refreshAll();
+  showToast("Removed " + item.name, function () {
+    session.splice(Math.min(at, session.length), 0, item);
+    if (wasDone) doneState[doneKey(id)] = true;
+    refreshAll();
+  });
 }
 
 // ─── Progress ─────────────────────────────────────────────────────────────────
 
-function updateBuilderProgress() {
-  var total = session.length;
-  var done = session.filter(function (s) {
-    return doneState["builder-" + s.id];
-  }).length;
-  var pct = total ? (done / total) * 100 : 0;
-  document.getElementById("builder-prog-fill").style.width = pct + "%";
-  document.getElementById("builder-prog-text").textContent =
-    done + " / " + total + " done";
+function tickedIds() {
+  return session
+    .filter(function (s) {
+      return doneState[doneKey(s.id)];
+    })
+    .map(function (s) {
+      return s.id;
+    });
 }
 
-// ─── Reset done ───────────────────────────────────────────────────────────────
+function updateBuilderProgress() {
+  var total = session.length;
+  var done = tickedIds().length;
+  var pct = total ? (done / total) * 100 : 0;
+  document.getElementById("builder-prog-fill").style.width = pct + "%";
+  document.getElementById("builder-prog-text").textContent = done + " / " + total + " done";
+  document.getElementById("untick-all").disabled = done === 0;
+}
 
-function resetBuilderDone() {
-  session.forEach(function (s) {
-    delete doneState["builder-" + s.id];
+// ─── Untick all and Clear ─────────────────────────────────────────────────────
+
+function untickAll() {
+  var ids = tickedIds();
+  if (!ids.length) return;
+  ids.forEach(function (id) {
+    delete doneState[doneKey(id)];
   });
-  saveDoneState();
-  session = [];
-  saveSession();
-  renderSession();
-  updateBuilderProgress();
+  refreshAll();
+  showToast("Unticked " + ids.length + (ids.length === 1 ? " exercise" : " exercises"), function () {
+    ids.forEach(function (id) {
+      doneState[doneKey(id)] = true;
+    });
+    refreshAll();
+  });
+}
+
+function clearSession() {
+  if (!session.length) return;
+  var n = session.length;
+  var ticked = tickedIds().length;
+  askConfirm({
+    title: "Clear " + SESSION_NAME + "?",
+    text:
+      "This removes all " + n + (n === 1 ? " exercise" : " exercises") +
+      (ticked ? ", and " + ticked + " of them are ticked." : "."),
+    confirm: "Clear",
+    cancel: "Keep",
+  }).then(function (yes) {
+    if (!yes) return;
+    var oldSession = session.slice();
+    var oldDone = {};
+    oldSession.forEach(function (s) {
+      if (doneState[doneKey(s.id)]) oldDone[doneKey(s.id)] = true;
+      delete doneState[doneKey(s.id)];
+    });
+    session = [];
+    refreshAll();
+    showToast("Cleared " + SESSION_NAME, function () {
+      session = oldSession;
+      Object.keys(oldDone).forEach(function (k) {
+        doneState[k] = true;
+      });
+      refreshAll();
+    });
+  });
 }
 
 // ─── Session render ───────────────────────────────────────────────────────────
 
 function renderSession() {
   var el = document.getElementById("session-list");
+  document.getElementById("session-block").classList.toggle("hidden", session.length === 0);
   if (session.length === 0) {
-    el.innerHTML =
-      '<div class="empty-session">no exercises yet — search above to add</div>';
+    el.innerHTML = "";
     return;
   }
 
   var html = "";
   session.forEach(function (item, idx) {
-    var key = "builder-" + item.id;
-    var isDone = !!doneState[key];
+    var isDone = !!doneState[doneKey(item.id)];
     var num = String(idx + 1).padStart(2, "0");
     var classes = ["ex", isDone ? "done" : ""].filter(Boolean).join(" ");
+    var name = escapeHtml(item.name);
 
     html +=
-      '<div class="block" data-id="' +
-      item.id +
-      '" draggable="true">' +
-      '<div class="' +
-      classes +
-      '" id="ex-builder-' +
-      item.id +
-      '">' +
-      '<div class="ex-head" onclick="toggleDone(' +
-      item.id +
-      ')">' +
-      '<span class="drag-handle" aria-label="drag">⠿</span>' +
-      '<span class="ex-num">' +
-      num +
-      "</span>" +
-      '<span class="ex-name">' +
-      item.name +
-      videoLink(item.name) +
-      "</span>" +
-      '<span class="ex-spec" onclick="event.stopPropagation();editSpec(' +
-      item.id +
-      ')">' +
-      item.spec +
-      "</span>" +
-      '<button class="ex-delete-btn" onclick="event.stopPropagation();deleteSessionItem(' +
-      item.id +
-      ')" aria-label="remove">×</button>' +
-      '<button class="ex-done-btn" aria-label="mark done">✓</button>' +
+      '<div class="block" data-id="' + item.id + '" draggable="true">' +
+      '<div class="' + classes + '" id="ex-builder-' + item.id + '">' +
+      '<div class="ex-head" onclick="toggleDone(' + item.id + ')">' +
+      '<span class="drag-handle" aria-label="Drag to reorder" title="Drag to reorder">⠿</span>' +
+      '<span class="ex-num">' + num + "</span>" +
+      '<span class="ex-name">' + name + videoLink(item.name) + "</span>" +
+      '<button type="button" class="ex-spec ex-spec-edit" onclick="event.stopPropagation();editSpec(' + item.id + ')"' +
+      ' aria-label="Edit sets and reps for ' + name + '" title="Tap to edit">' + escapeHtml(item.spec) + "</button>" +
+      '<button type="button" class="ex-delete-btn" onclick="event.stopPropagation();deleteSessionItem(' + item.id + ')"' +
+      ' aria-label="Remove ' + name + '">×</button>' +
+      '<button type="button" class="ex-done-btn" aria-label="Mark ' + name + ' done" aria-pressed="' + (isDone ? "true" : "false") + '">✓</button>' +
       "</div>" +
-      (cueFor(item.name) ? '<div class="ex-notes">' + cueFor(item.name) + "</div>" : "") +
+      (cueFor(item.name) ? '<div class="ex-notes">' + escapeHtml(cueFor(item.name)) + "</div>" : "") +
       "</div>" +
       "</div>";
   });
 
   el.innerHTML = html;
 
-  // Attach drag listeners
-  document
-    .querySelectorAll("#session-list .block[data-id]")
-    .forEach(function (block) {
-      block.addEventListener("dragstart", onDragStart);
-      block.addEventListener("dragend", onDragEnd);
-      block.addEventListener("dragover", onDragOver);
-      block.addEventListener("dragleave", onDragLeave);
-      block.addEventListener("drop", onDrop);
-    });
+  document.querySelectorAll("#session-list .block[data-id]").forEach(function (block) {
+    block.addEventListener("dragstart", onDragStart);
+    block.addEventListener("dragend", onDragEnd);
+    block.addEventListener("dragover", onDragOver);
+    block.addEventListener("dragleave", onDragLeave);
+    block.addEventListener("drop", onDrop);
+  });
 
-  document
-    .querySelectorAll("#session-list .drag-handle")
-    .forEach(function (handle) {
-      handle.addEventListener("touchstart", onHandleTouchStart, {
-        passive: false,
-      });
-      handle.addEventListener("touchmove", onHandleTouchMove, {
-        passive: false,
-      });
-      handle.addEventListener("touchend", onHandleTouchEnd);
-    });
+  document.querySelectorAll("#session-list .drag-handle").forEach(function (handle) {
+    handle.addEventListener("touchstart", onHandleTouchStart, { passive: false });
+    handle.addEventListener("touchmove", onHandleTouchMove, { passive: false });
+    handle.addEventListener("touchend", onHandleTouchEnd);
+  });
 }
 
 // ─── Desktop drag ─────────────────────────────────────────────────────────────
@@ -492,23 +633,30 @@ function chipsHtml(ids, cls) {
     .join("");
 }
 
+var MAP_PREVIEW = 5;
+var mapShowAll = false;
+var mapList = [];
+
+var MAP_HINTS = {
+  strengthen: "Tap an area of the body, then a muscle, or type its name. You get moves that make it stronger.",
+  stiff: "Turn the body to the stiff spot, tap the area, then tap the spot. You get moves that ease the muscles under it.",
+};
+
 function renderMusclePanel() {
   var el = document.getElementById("muscle-panel");
   if (!el) return;
+  document.getElementById("map-hint").textContent = MAP_HINTS[mapMode];
+  el.classList.toggle("hidden", !mapSelection);
   if (!mapSelection) {
-    el.innerHTML =
-      '<div class="map-panel-empty">' +
-      (mapMode === "stiff"
-        ? "Turn the body to the stiff spot, tap the area, then tap the spot. You get the muscles under it, surface and deep, and moves that ease them."
-        : "Tap an area of the body, then tap a muscle. Or type its name above. You get moves that make it stronger.") +
-      "</div>";
+    el.innerHTML = "";
+    mapList = [];
     return;
   }
 
   var d = muscleData(mapSelection.id);
   var ids = mapSelection.ids;
   var html = '<div class="map-panel-eyebrow">' + escapeHtml(window.MuscleMap.regions[d.region] || d.region) + " · " + (d.layer === "deep" ? "deep" : "surface") + "</div>";
-  html += '<div class="map-panel-name">' + escapeHtml(d.name) + "</div>";
+  html += '<h3 class="map-panel-name">' + escapeHtml(d.name) + "</h3>";
   if (d.does) html += '<p class="map-panel-text"><b>What it does</b>' + escapeHtml(d.does) + "</p>";
   if (mapMode === "strengthen" && d.weakSigns) html += '<p class="map-panel-text"><b>Signs it is weak</b>' + escapeHtml(d.weakSigns) + "</p>";
 
@@ -521,35 +669,50 @@ function renderMusclePanel() {
 
   var field = mapMode === "stiff" ? "eases" : "works";
   var list = exercisesFor(ids, field);
+  mapList = list.map(function (row) {
+    return row.ex;
+  });
   html += '<div class="map-panel-list">';
   if (!list.length) {
-    html += '<div class="results-empty">no ' + (mapMode === "stiff" ? "stretches or releases" : "strength moves") + " tagged for this muscle yet</div>";
+    html += '<div class="results-empty">No ' + (mapMode === "stiff" ? "stretches or releases" : "strength moves") + " tagged for this muscle yet</div>";
   } else {
     html += '<div class="results-count">' + list.length + (mapMode === "stiff" ? " moves that ease it" : " moves that strengthen it") + " · tap to add</div>";
-    list.forEach(function (row, i) {
-      var badge = mapMode === "stiff" && ids.length > 1 ? shortName(row.id) : [].concat(row.ex.muscle)[0];
-      html +=
-        '<div class="result-item" data-map-ex="' + i + '">' +
-        '<span class="result-name">' + escapeHtml(row.ex.name) + videoLink(row.ex.name) + "</span>" +
-        '<span class="result-muscle">' + escapeHtml(String(badge || "").toUpperCase()) + "</span>" +
-        '<button class="result-add" aria-label="add">+</button>' +
-        "</div>";
+    var shown = mapShowAll ? list : list.slice(0, MAP_PREVIEW);
+    shown.forEach(function (row, i) {
+      var extra = mapMode === "stiff" && ids.length > 1 ? "for " + shortName(row.id).toLowerCase() : "";
+      html += resultRowHtml(row.ex, i, extra);
     });
+    if (shown.length < list.length) {
+      html += '<button type="button" class="map-show-all" id="map-show-all">Show all ' + list.length + "</button>";
+    }
   }
   html += "</div>";
   el.innerHTML = html;
 
-  el.querySelectorAll("[data-map-ex]").forEach(function (row) {
-    row.addEventListener("click", function () {
-      addToSession(list[+row.dataset.mapEx].ex);
-      row.classList.add("is-added");
+  var more = document.getElementById("map-show-all");
+  if (more) {
+    more.addEventListener("click", function (e) {
+      e.stopPropagation();
+      mapShowAll = true;
+      renderMusclePanel();
+      var next = el.querySelectorAll(".result-item")[MAP_PREVIEW];
+      if (next) next.querySelector(".result-add").focus({ preventScroll: true });
     });
-  });
+  }
   el.querySelectorAll("[data-muscle]").forEach(function (chip) {
     chip.addEventListener("click", function () {
       muscleMap.show(chip.dataset.muscle);
     });
   });
+}
+
+function revealPanel() {
+  var el = document.getElementById("muscle-panel");
+  if (!el || el.classList.contains("hidden")) return;
+  var top = el.getBoundingClientRect().top;
+  if (top < 0 || top > window.innerHeight * 0.55) {
+    el.scrollIntoView({ behavior: smoothScroll(), block: "start" });
+  }
 }
 
 function renderMuscleSuggest() {
@@ -597,8 +760,11 @@ function initMuscleMap() {
   muscleMap = window.MuscleMap.mount(host, {
     mode: mapMode,
     onSelect: function (sel) {
+      var newMuscle = !!sel && (!mapSelection || sel.id !== mapSelection.id);
+      if (!sel || newMuscle || sel.mode !== mapSelection.mode) mapShowAll = false;
       mapSelection = sel;
       renderMusclePanel();
+      if (newMuscle) requestAnimationFrame(revealPanel);
     },
   });
 
@@ -617,12 +783,17 @@ function initMuscleMap() {
     if (hits.length) pickMuscle(hits[0].id);
   });
 
+  bindResultRows(document.getElementById("muscle-panel"), function () {
+    return mapList;
+  });
+
   renderMusclePanel();
 }
 
 // ─── Init ─────────────────────────────────────────────────────────────────────
 
 loadSession();
+renderPills();
 renderResults();
 renderSession();
 updateBuilderProgress();
@@ -630,24 +801,21 @@ initMuscleMap();
 updateClock();
 setInterval(updateClock, 10000);
 
-// Search input
+bindResultRows(document.getElementById("search-results"), function () {
+  return shownResults;
+});
+
 document.getElementById("search-input").addEventListener("input", function (e) {
   searchQuery = e.target.value;
   renderResults();
 });
 
-// Filter pills
-document
-  .querySelectorAll("#filter-pills .filter-pill")
-  .forEach(function (pill) {
-    pill.addEventListener("click", function () {
-      currentFilter = pill.dataset.filter;
-      document
-        .querySelectorAll("#filter-pills .filter-pill")
-        .forEach(function (p) {
-          p.classList.remove("active");
-        });
-      pill.classList.add("active");
-      renderResults();
-    });
-  });
+document.getElementById("filter-pills").addEventListener("click", function (e) {
+  var pill = e.target.closest(".filter-pill");
+  if (pill) setFilter(pill.dataset.filter, false);
+});
+document.getElementById("filter-pills").addEventListener("scroll", paintPillFade, { passive: true });
+window.addEventListener("resize", paintPillFade);
+
+document.getElementById("untick-all").addEventListener("click", untickAll);
+document.getElementById("clear-session").addEventListener("click", clearSession);

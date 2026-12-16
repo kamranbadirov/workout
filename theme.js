@@ -49,9 +49,50 @@
     });
   }
 
+  var ICONS =
+    '<svg class="mode-icon mode-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>' +
+    '<svg class="mode-icon mode-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
+
+  var PAGE_NAMES = {
+    "index.html": "Home",
+    "builder.html": "Library",
+    "routines.html": "Routines",
+    "premade.html": "Weekly program",
+    "plans.html": "Archive",
+  };
+
+  function pageFile(path) {
+    var file = path.split("/").pop();
+    return file === "" ? "index.html" : file;
+  }
+
   function markMode() {
     document.querySelectorAll("[data-mode-toggle]").forEach(function (btn) {
       btn.setAttribute("aria-pressed", mode === "dark" ? "true" : "false");
+      btn.title = mode === "dark" ? "Switch to light mode" : "Switch to dark mode";
+    });
+  }
+
+  function wireBack() {
+    var back = document.querySelector(".back-btn");
+    if (!back || !document.referrer) return;
+    var from;
+    try {
+      from = new URL(document.referrer);
+    } catch (e) {
+      return;
+    }
+    if (from.origin !== location.origin) return;
+    var file = pageFile(from.pathname);
+    var name = PAGE_NAMES[file];
+    if (!name || file === pageFile(location.pathname)) return;
+    back.href = file;
+    back.setAttribute("aria-label", "Back to " + name);
+    back.title = "Back to " + name;
+    back.addEventListener("click", function (e) {
+      if (history.length < 2) return;
+      e.preventDefault();
+      history.back();
     });
   }
 
@@ -76,8 +117,10 @@
       });
     });
     document.querySelectorAll("[data-mode-toggle]").forEach(function (btn) {
+      if (!btn.querySelector(".mode-icon")) btn.innerHTML = ICONS;
       btn.addEventListener("click", toggleMode);
     });
+    wireBack();
     markActive();
     markMode();
   });
