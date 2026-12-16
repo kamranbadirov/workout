@@ -34,27 +34,26 @@
 
     <div class="container">
 
-      <div class="session-divider routines-divider">My routines</div>
+      <div class="session-divider routines-divider">Routines</div>
       <div class="routines" id="routines"></div>
       <button type="button" class="routines-toggle" id="routines-toggle" onclick="toggleShowAll()">Show all routines</button>
 
-      <!-- SESSION (top) -->
-      <div class="session-divider">Your session</div>
-
-      <div class="progress-wrap">
-        <div class="progress-bar">
-          <div class="progress-fill" id="builder-prog-fill" style="width: 0%"></div>
+      <div id="session-block" class="session-block hidden">
+        <div class="progress-wrap session-head">
+          <div class="session-head-row">
+            <span class="session-title" id="session-title">Your session</span>
+            <span class="progress-text" id="builder-prog-text">0 / 0 done</span>
+            <button type="button" class="session-action" onclick="resetBuilderDone()" title="Untick every exercise">Reset</button>
+            <button type="button" class="session-action session-close" onclick="closeSession()" aria-label="Close this session" title="Close this session">×</button>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="builder-prog-fill" style="width: 0%"></div>
+          </div>
         </div>
-        <div class="progress-text" id="builder-prog-text">0 / 0 done</div>
+        <div id="session-list"></div>
       </div>
 
-      <div id="session-list">
-        <div class="empty-session">no exercises yet — search below to add</div>
-      </div>
-
-      <button class="reset-btn" onclick="resetBuilderDone()">Reset session</button>
-
-      <!-- SEARCH (below session) -->
+      <div class="session-divider">Add exercises</div>
       <div class="search-section">
         <div class="filter-pills" id="filter-pills">
           <button type="button" class="filter-pill active" data-filter="All">All</button>

@@ -168,8 +168,26 @@ function toggleShowAll() {
   renderRoutines();
 }
 
+function currentRoutineName() {
+  if (!session.length) return null;
+  var name = null;
+  try { name = localStorage.getItem(ROUTINE_KEY); } catch (e) {}
+  return (window.ROUTINES || []).some(function(r) { return r.name === name; }) ? name : null;
+}
+
+function closeSession() {
+  session.forEach(function(s) { delete doneState['builder-' + s.id]; });
+  saveDoneState();
+  session = [];
+  saveSession();
+  try { localStorage.removeItem(ROUTINE_KEY); } catch (e) {}
+  renderSession();
+  updateBuilderProgress();
+}
+
 function renderRoutines() {
   var el = document.getElementById('routines');
+  var active = currentRoutineName();
   var routines = window.ROUTINES || [];
   var last = readLastDone();
   var pins = readPins();
@@ -183,7 +201,8 @@ function renderRoutines() {
     var when = lastDoneLabel(last[r.name]);
     var isPinned = pins.indexOf(r.name) !== -1;
     return '<div class="routine-cell">'
-      + '<button type="button" class="routine-card" onclick="loadRoutine(' + i + ')">'
+      + '<button type="button" class="routine-card' + (r.name === active ? ' active' : '') + '"'
+      + ' aria-pressed="' + (r.name === active ? 'true' : 'false') + '" onclick="loadRoutine(' + i + ')">'
       + '<span class="routine-name">' + r.name + '</span>'
       + '<span class="routine-count">' + r.exercises.length + ' exercises'
       + (when ? '<span class="routine-last">' + when + '</span>' : '')
@@ -296,6 +315,9 @@ function updateBuilderProgress() {
   var pct   = total ? (done / total) * 100 : 0;
   document.getElementById('builder-prog-fill').style.width = pct + '%';
   document.getElementById('builder-prog-text').textContent = done + ' / ' + total + ' done';
+  document.getElementById('session-block').classList.toggle('hidden', total === 0);
+  document.getElementById('session-title').textContent = currentRoutineName() || 'Your session';
+  renderRoutines();
 }
 
 // ─── Reset done ───────────────────────────────────────────────────────────────
@@ -338,7 +360,7 @@ function previousHtml() {
 function renderSession() {
   var el = document.getElementById('session-list');
   if (session.length === 0) {
-    el.innerHTML = '<div class="empty-session">no exercises yet — search below to add</div>';
+    el.innerHTML = '';
     return;
   }
 

@@ -1602,3 +1602,65 @@ body.has-timer {
 .routine-cell:has(.routine-pin) .routine-card {
   padding-right: 46px;
 }
+
+.session-block {
+  margin-top: 20px;
+}
+
+.session-head-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.session-title {
+  flex: 1;
+  min-width: 0;
+  font-weight: 800;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.session-head .progress-text {
+  white-space: nowrap;
+}
+
+.session-action {
+  flex: none;
+  min-width: 44px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+
+.session-action:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.session-close {
+  padding: 0;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.routine-card.active,
+html[data-theme] .routine-card.active {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.session-divider + .search-section,
+html[data-theme] .session-divider + .search-section {
+  margin-top: 8px;
+  padding-top: 0;
+  border-top: none;
+}
