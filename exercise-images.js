@@ -252,6 +252,7 @@ Object.assign(window.EXERCISE_IMAGES, {
   "Dead Hang": { photo: "https://images.pexels.com/photos/4803663/pexels-photo-4803663.jpeg?auto=compress&cs=tinysrgb&w=500", credit: { by: "Ketut Subiyanto", license: "Pexels License", link: "https://www.pexels.com/photo/man-doing-a-dead-hang-exercise-4803663/" } },
   "Seated Side Bend": { photo: "https://images.pexels.com/photos/4971621/pexels-photo-4971621.jpeg?auto=compress&cs=tinysrgb&w=500", credit: { by: "Gustavo Fring", license: "Pexels License", link: "https://www.pexels.com/photo/a-woman-doing-yoga-4971621/" } },
   "Easy walking": { photo: "https://images.pexels.com/photos/8417431/pexels-photo-8417431.jpeg?auto=compress&cs=tinysrgb&w=500", credit: { by: "SHVETS production", license: "Pexels License", link: "https://www.pexels.com/photo/photograph-of-an-elderly-woman-jogging-near-trees-8417431/" } },
+  "Upper Trap Ball Release": { photo: "https://images.pexels.com/photos/4498299/pexels-photo-4498299.jpeg?auto=compress&cs=tinysrgb&w=500", credit: { by: "kaboompics", license: "Pexels License", link: "https://www.pexels.com/photo/crop-woman-massaging-sore-neck-and-muscle-stretching-4498299/" } },
 });
 
 (function (K) {
