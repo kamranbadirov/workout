@@ -40,7 +40,6 @@
 }
 
 .mm.is-zoomed .mm-stage {
-  touch-action: none;
   cursor: default;
 }
 
