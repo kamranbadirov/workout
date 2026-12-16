@@ -12,7 +12,7 @@ Born out of frustration with the choice paralysis of today's fitness apps — wh
 | Library | `builder.html` | Search the exercise list, filter by muscle group, and build your own session. |
 | Routines | `routines.html` | Daily routines and stretches. |
 | Weekly program | `premade.html` | The weekly program, one tab for each day. It opens on today. Tick exercises off. Tap Edit to add, remove or reorder them. |
-| Archive | `plans.html` | Past plans and finished rehab, read-only. |
+| Archive | `plans.html` | Past plans and finished rehab, read-only. Open it from the link at the bottom of Routines. |
 
 The Library page has a muscle map. Drag the body sideways, or use the arrows, to turn it between front, right side, back and left side. Tap an area to zoom in, then tap a muscle. In **Strengthen** mode the page lists moves that make that muscle stronger and shows which muscles often take over its job. In **Stiff or sore** mode a tap picks the muscle and the deep muscles under it, and the page lists moves that ease them. The **Deep layer** switch shows the muscles under the surface. You can also find a muscle by name.
 

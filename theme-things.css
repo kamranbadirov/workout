@@ -73,27 +73,6 @@ html[data-theme="things"] .mode-toggle:hover {
   background: var(--mist);
 }
 
-html[data-theme="things"] .landing-archive {
-  border: none;
-  border-bottom: 1px solid var(--line);
-  border-radius: 0;
-  padding: 16px 8px;
-}
-
-html[data-theme="things"] .landing-archive:hover {
-  background: var(--mist);
-}
-
-html[data-theme="things"] .landing-archive-title {
-  font-size: 17px;
-  font-weight: 600;
-}
-
-html[data-theme="things"] .landing-archive .card-arrow {
-  color: var(--line-hover);
-  opacity: 1;
-}
-
 html[data-theme="things"] .landing-settings-label {
   font-size: 13px;
   letter-spacing: 0;
