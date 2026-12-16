@@ -58,6 +58,9 @@
       var base = (window.EXERCISE_IMAGE_BASE || "") + entry + "/";
       return { kind: "photo", start: base + "0.jpg", end: base + "1.jpg" };
     }
+    if (entry.photo) {
+      return { kind: "photo", start: entry.photo, end: entry.end || null, credit: entry.credit || null };
+    }
     if (entry.svg && entry.svg.start && entry.svg.end) {
       return { kind: "svg", viewBox: entry.svg.viewBox || "0 0 100 100", start: entry.svg.start, end: entry.svg.end };
     }
@@ -73,6 +76,27 @@
         : '<svg class="ex-card-drawing" viewBox="' + escapeAttr(visual.viewBox) + '" role="img" aria-label="' + label +
           ' position">' + visual[which] + "</svg>";
     return '<figure class="ex-card-frame ex-card-' + visual.kind + '">' + inner + "<figcaption>" + label + "</figcaption></figure>";
+  }
+
+  function singleFrameHtml(visual) {
+    return (
+      '<figure class="ex-card-frame ex-card-photo ex-card-frame-wide"><img src="' + escapeAttr(visual.start) +
+      '" alt="The exercise" loading="lazy" decoding="async" /></figure>'
+    );
+  }
+
+  function framesHtml(visual) {
+    if (!visual) return "";
+    var frames = visual.kind === "photo" && !visual.end ? singleFrameHtml(visual) : frameHtml(visual, "start", "Start") + frameHtml(visual, "end", "End");
+    return '<div class="ex-card-frames">' + frames + "</div>" + creditHtml(visual.credit);
+  }
+
+  function creditHtml(credit) {
+    if (!credit) return "";
+    var who = credit.link
+      ? '<a href="' + escapeAttr(credit.link) + '" target="_blank" rel="noopener">' + escapeAttr(credit.by) + "</a>"
+      : escapeAttr(credit.by);
+    return '<p class="ex-card-credit">Image: ' + who + (credit.license ? ", " + escapeAttr(credit.license) : "") + "</p>";
   }
 
   function buildCard() {
@@ -101,7 +125,7 @@
       '<div class="ex-card-body">' +
       '<div class="ex-card-head"><h2 class="ex-card-title" id="ex-card-title"></h2>' +
       '<button type="button" class="ex-card-close" aria-label="Close">×</button></div>' +
-      (visual ? '<div class="ex-card-frames">' + frameHtml(visual, "start", "Start") + frameHtml(visual, "end", "End") + "</div>" : "") +
+      framesHtml(visual) +
       '<p class="ex-card-cue"></p>' +
       '<a class="ex-card-video" href="' + escapeAttr(window.videoUrl(name)) + '" target="_blank" rel="noopener">▶ Watch on YouTube</a>' +
       "</div>";
@@ -112,7 +136,9 @@
     card.querySelectorAll(".ex-card-frame img").forEach(function (img) {
       img.addEventListener("error", function () {
         var frames = card.querySelector(".ex-card-frames");
+        var credit = card.querySelector(".ex-card-credit");
         if (frames) frames.remove();
+        if (credit) credit.remove();
       });
     });
     card.showModal();

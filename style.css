@@ -1256,6 +1256,22 @@ html[data-theme="kinetic"] .logo {
   object-fit: contain;
 }
 
+.ex-card-frame-wide {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+}
+
+.ex-card-credit {
+  margin: -6px 0 12px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.ex-card-credit a {
+  color: inherit;
+}
+
 .ex-card-svg {
   background: transparent;
   color: var(--text);
