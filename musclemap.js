@@ -833,7 +833,8 @@
         gesture.moved = true;
         if (isZoomed() || gesture.panning) {
           gesture.panning = true;
-          state.vb = clampVB({ x: gesture.vb.x - (dx / s.w) * gesture.vb.w, y: gesture.vb.y - (dy / s.h) * gesture.vb.h, w: gesture.vb.w, h: gesture.vb.h });
+          var panY = e.pointerType === "touch" ? 0 : dy;
+          state.vb = clampVB({ x: gesture.vb.x - (dx / s.w) * gesture.vb.w, y: gesture.vb.y - (panY / s.h) * gesture.vb.h, w: gesture.vb.w, h: gesture.vb.h });
           paintVB();
         } else {
           gesture.rotating = true;
