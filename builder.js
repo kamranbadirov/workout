@@ -87,6 +87,8 @@ function refreshAll(holdTools) {
 // ─── Filter + Search ──────────────────────────────────────────────────────────
 
 var shownResults = [];
+var LIST_PREVIEW = 20;
+var resultsShowAll = false;
 
 function getFilteredExercises() {
   var q = searchQuery.toLowerCase().trim();
@@ -159,10 +161,24 @@ function renderResults() {
   }
 
   var html = '<div class="results-count">' + shownResults.length + " exercises</div>";
-  shownResults.forEach(function (ex, i) {
+  var shown = resultsShowAll ? shownResults : shownResults.slice(0, LIST_PREVIEW);
+  shown.forEach(function (ex, i) {
     html += resultRowHtml(ex, i);
   });
+  if (shown.length < shownResults.length) {
+    html += '<button type="button" class="map-show-all" id="results-show-all">Show all ' + shownResults.length + "</button>";
+  }
   el.innerHTML = html;
+
+  var more = document.getElementById("results-show-all");
+  if (!more) return;
+  more.addEventListener("click", function (e) {
+    e.stopPropagation();
+    resultsShowAll = true;
+    renderResults();
+    var next = el.querySelectorAll(".result-item")[LIST_PREVIEW];
+    if (next) next.querySelector(".result-add").focus({ preventScroll: true });
+  });
 }
 
 function renderPills() {
@@ -179,6 +195,7 @@ function renderPills() {
 
 function setFilter(tag, jump) {
   currentFilter = tag;
+  resultsShowAll = false;
   renderPills();
   renderResults();
   var active = document.querySelector("#filter-pills .filter-pill.active");
@@ -807,6 +824,7 @@ bindResultRows(document.getElementById("search-results"), function () {
 
 document.getElementById("search-input").addEventListener("input", function (e) {
   searchQuery = e.target.value;
+  resultsShowAll = false;
   renderResults();
 });
 
