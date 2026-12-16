@@ -169,8 +169,10 @@ window.PLANS = [
   document.getElementById("plans").innerHTML = html;
 
   function updateClock() {
+    var clock = document.getElementById("clock");
+    if (!clock) return;
     var now = new Date();
-    document.getElementById("clock").textContent =
+    clock.textContent =
       String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
   }
   updateClock();

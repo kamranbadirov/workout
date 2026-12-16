@@ -174,12 +174,35 @@
   }
 
   function paint() {
+    var bar = document.querySelector(".timer-bar");
     var time = document.getElementById("timer-time");
     var toggle = document.getElementById("timer-toggle");
-    if (!time || !toggle) return;
-    time.textContent = format(elapsed());
-    toggle.textContent = timer.running ? "Pause" : elapsed() > 0 ? "Resume" : "Start";
+    if (!bar || !time || !toggle) return;
+    var ms = elapsed();
+    time.textContent = format(ms);
+    toggle.textContent = timer.running ? "Pause" : ms > 0 ? "Resume" : "Start";
     toggle.setAttribute("aria-pressed", timer.running ? "true" : "false");
+    bar.classList.toggle("is-running", timer.running);
+    var chip = document.getElementById("timer-chip");
+    chip.setAttribute(
+      "aria-label",
+      "Stopwatch " + format(ms) + (timer.running ? ", running" : "") + ". " +
+        (bar.classList.contains("is-open") ? "Hide controls" : "Show controls")
+    );
+    if (document.body.hasAttribute("data-timer-when-running")) {
+      var show = timer.running || ms > 0;
+      bar.hidden = !show;
+      document.body.classList.toggle("has-timer", show);
+    }
+  }
+
+  function setOpen(open) {
+    var bar = document.querySelector(".timer-bar");
+    if (!bar) return;
+    bar.classList.toggle("is-open", open);
+    document.getElementById("timer-chip").setAttribute("aria-expanded", open ? "true" : "false");
+    document.getElementById("timer-controls").hidden = !open;
+    paint();
   }
 
   function run() {
@@ -210,15 +233,33 @@
     if (document.body.hasAttribute("data-no-timer")) return;
     var bar = document.createElement("div");
     bar.className = "timer-bar";
-    bar.setAttribute("role", "timer");
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "Stopwatch");
     bar.innerHTML =
-      '<span class="timer-time" id="timer-time">0:00</span>' +
+      '<button type="button" class="timer-chip" id="timer-chip" aria-expanded="false" aria-controls="timer-controls">' +
+      '<span class="timer-dot" aria-hidden="true"></span>' +
+      '<span class="timer-time" id="timer-time" role="timer">0:00</span>' +
+      "</button>" +
+      '<span class="timer-controls" id="timer-controls" hidden>' +
       '<button type="button" class="timer-btn timer-main" id="timer-toggle">Start</button>' +
-      '<button type="button" class="timer-btn" id="timer-reset">Reset</button>';
+      '<button type="button" class="timer-btn" id="timer-reset">Reset</button>' +
+      "</span>";
     document.body.appendChild(bar);
     document.body.classList.add("has-timer");
+    document.getElementById("timer-chip").addEventListener("click", function () {
+      setOpen(!bar.classList.contains("is-open"));
+    });
     document.getElementById("timer-toggle").addEventListener("click", toggleTimer);
     document.getElementById("timer-reset").addEventListener("click", resetTimer);
+    document.addEventListener("click", function (e) {
+      if (bar.classList.contains("is-open") && !bar.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && bar.classList.contains("is-open")) {
+        setOpen(false);
+        document.getElementById("timer-chip").focus();
+      }
+    });
     loadTimer();
     run();
   }
@@ -234,4 +275,73 @@
   } else {
     mountTimer();
   }
+})();
+
+(function () {
+  var toastEl = null;
+  var toastTimer = null;
+
+  window.showToast = function (message, undo) {
+    if (!toastEl) {
+      toastEl = document.createElement("div");
+      toastEl.className = "toast";
+      toastEl.setAttribute("role", "status");
+      toastEl.setAttribute("aria-live", "polite");
+      document.body.appendChild(toastEl);
+    }
+    clearTimeout(toastTimer);
+    toastEl.innerHTML = '<span class="toast-text"></span>';
+    toastEl.querySelector(".toast-text").textContent = message;
+    if (undo) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "toast-undo";
+      btn.textContent = "Undo";
+      btn.addEventListener("click", function () {
+        hide();
+        undo();
+      });
+      toastEl.appendChild(btn);
+    }
+    toastEl.classList.add("is-on");
+    toastTimer = setTimeout(hide, undo ? 5000 : 2500);
+  };
+
+  function hide() {
+    clearTimeout(toastTimer);
+    if (toastEl) toastEl.classList.remove("is-on");
+  }
+
+  window.askConfirm = function (opts) {
+    return new Promise(function (resolve) {
+      var dlg = document.createElement("dialog");
+      dlg.className = "ex-card confirm-sheet";
+      dlg.innerHTML =
+        '<div class="ex-card-body">' +
+        '<h2 class="ex-card-title confirm-title"></h2>' +
+        '<p class="confirm-text"></p>' +
+        '<div class="confirm-actions">' +
+        '<button type="button" class="confirm-btn" data-answer="no"></button>' +
+        '<button type="button" class="confirm-btn confirm-yes" data-answer="yes"></button>' +
+        "</div></div>";
+      dlg.querySelector(".confirm-title").textContent = opts.title;
+      dlg.querySelector(".confirm-text").textContent = opts.text || "";
+      dlg.querySelector('[data-answer="no"]').textContent = opts.cancel || "Cancel";
+      dlg.querySelector('[data-answer="yes"]').textContent = opts.confirm || "OK";
+      var answer = false;
+      dlg.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-answer]");
+        if (e.target !== dlg && !btn) return;
+        answer = !!btn && btn.dataset.answer === "yes";
+        dlg.close();
+      });
+      dlg.addEventListener("close", function () {
+        dlg.remove();
+        resolve(answer);
+      });
+      document.body.appendChild(dlg);
+      dlg.showModal();
+      dlg.querySelector('[data-answer="no"]').focus();
+    });
+  };
 })();

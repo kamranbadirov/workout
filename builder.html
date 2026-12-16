@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kinetic — Builder</title>
+    <title>Kinetic — Library</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@700;800&display=swap" />
@@ -21,38 +21,40 @@
   </head>
   <body>
     <header>
-      <a href="index.html" class="back-btn">←</a>
-      <button type="button" class="logo" data-mode-toggle title="Toggle dark mode">Kinetic</button>
+      <a href="index.html" class="back-btn" aria-label="Back">←</a>
+      <div class="header-title">
+        <a href="index.html" class="logo" aria-label="Kinetic home">Kinetic</a>
+        <h1 class="page-name">Library</h1>
+      </div>
       <div class="header-end">
-        <div class="theme-switch" role="group" aria-label="Theme">
-          <button type="button" data-theme-option="gentler">Gentler</button>
-          <button type="button" data-theme-option="kinetic">Kinetic</button>
-          <button type="button" data-theme-option="things">Things</button>
-        </div>
+        <button type="button" class="mode-toggle" data-mode-toggle aria-label="Dark mode"></button>
         <div id="clock">--:--</div>
       </div>
     </header>
 
-    <div class="container">
+    <div class="container library">
 
-      <!-- SESSION (top) -->
-      <div class="session-divider">Your session</div>
-
-      <div class="progress-wrap">
-        <div class="progress-bar">
-          <div class="progress-fill" id="builder-prog-fill" style="width: 0%"></div>
+      <section id="session-block" class="session-block library-session hidden" aria-labelledby="session-title">
+        <div class="progress-wrap session-head">
+          <div class="session-head-row">
+            <h2 class="session-title" id="session-title">Custom session</h2>
+            <span class="progress-text" id="builder-prog-text">0 / 0 done</span>
+            <div class="session-actions">
+              <button type="button" class="session-action" id="untick-all">Untick all</button>
+              <button type="button" class="session-action" id="clear-session">Clear</button>
+            </div>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="builder-prog-fill" style="width: 0%"></div>
+          </div>
         </div>
-        <div class="progress-text" id="builder-prog-text">0 / 0 done</div>
-      </div>
+        <div id="session-list"></div>
+      </section>
 
-      <div id="session-list">
-        <div class="empty-session">no exercises yet — search below to add</div>
-      </div>
+      <section class="search-section library-tool map-section" id="map-section" aria-labelledby="map-heading">
+        <h2 class="library-heading" id="map-heading">Find by muscle</h2>
+        <p class="library-hint" id="map-hint">Tap an area of the body, then a muscle, or type its name. You get moves that make it stronger.</p>
 
-      <button class="reset-btn" onclick="resetBuilderDone()">Reset session</button>
-
-      <!-- MUSCLE MAP -->
-      <div class="search-section map-section" id="map-section">
         <div class="tabs map-modes" role="group" aria-label="Map mode">
           <button type="button" class="tab active" data-map-mode="strengthen" aria-pressed="true">Strengthen</button>
           <button type="button" class="tab" data-map-mode="stiff" aria-pressed="false">Stiff or sore</button>
@@ -60,10 +62,11 @@
 
         <div class="search-wrap map-search">
           <input
-            type="text"
+            type="search"
             id="muscle-search"
             class="search-input"
-            placeholder="find a muscle, e.g. glute med..."
+            placeholder="Muscle name, e.g. glute med"
+            aria-label="Find a muscle by name"
             autocomplete="off"
             autocorrect="off"
             autocapitalize="off"
@@ -74,31 +77,20 @@
 
         <div id="muscle-map"></div>
 
-        <div class="map-panel" id="muscle-panel" aria-live="polite"></div>
-      </div>
+        <div class="map-panel hidden" id="muscle-panel" aria-live="polite"></div>
+      </section>
 
-      <!-- SEARCH (below session) -->
-      <div class="search-section">
-        <div class="filter-pills" id="filter-pills">
-          <button type="button" class="filter-pill active" data-filter="All">All</button>
-          <button type="button" class="filter-pill" data-filter="Chest">Chest</button>
-          <button type="button" class="filter-pill" data-filter="Back">Back</button>
-          <button type="button" class="filter-pill" data-filter="Shoulders">Shoulders</button>
-          <button type="button" class="filter-pill" data-filter="Arms">Arms</button>
-          <button type="button" class="filter-pill" data-filter="Legs">Legs</button>
-          <button type="button" class="filter-pill" data-filter="Core">Core</button>
-          <button type="button" class="filter-pill" data-filter="Full">Full Body</button>
-          <button type="button" class="filter-pill" data-filter="Stability">Stability</button>
-          <button type="button" class="filter-pill" data-filter="Mobility">Mobility</button>
-          <button type="button" class="filter-pill" data-filter="Other">Other</button>
-        </div>
+      <section class="search-section library-tool" id="browse-section" aria-labelledby="browse-heading">
+        <h2 class="library-heading" id="browse-heading">Browse all exercises</h2>
+        <p class="library-hint">Search by name or pick a tag. Tap an exercise to add it to your session.</p>
 
         <div class="search-wrap">
           <input
-            type="text"
+            type="search"
             id="search-input"
             class="search-input"
-            placeholder="search exercises..."
+            placeholder="Exercise name"
+            aria-label="Search exercises by name"
             autocomplete="off"
             autocorrect="off"
             autocapitalize="off"
@@ -106,8 +98,12 @@
           />
         </div>
 
+        <div class="filter-pills-wrap" id="filter-pills-wrap">
+          <div class="filter-pills" id="filter-pills" role="group" aria-label="Filter by tag"></div>
+        </div>
+
         <div id="search-results" class="search-results"></div>
-      </div>
+      </section>
 
     </div>
 

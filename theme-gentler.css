@@ -44,10 +44,53 @@ html[data-theme="gentler"] header {
 
 html[data-theme="gentler"] .logo {
   font-family: var(--round);
-  font-size: 17px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0;
   color: var(--accent);
+}
+
+html[data-theme="gentler"] .page-name {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 400px) {
+  html[data-theme="gentler"] .page-name {
+    font-size: 22px;
+  }
+}
+
+html[data-theme="gentler"] .mode-toggle {
+  border: none;
+  background: var(--surface);
+  box-shadow: var(--lift);
+  color: var(--text);
+}
+
+html[data-theme="gentler"] .landing-archive {
+  border: none;
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--lift);
+  padding: 16px 24px;
+}
+
+html[data-theme="gentler"] .landing-archive-title {
+  font-size: 17px;
+  font-weight: 900;
+}
+
+html[data-theme="gentler"] .landing-archive-desc {
+  font-weight: 600;
+}
+
+html[data-theme="gentler"] .landing-settings-label {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 html[data-theme="gentler"] #clock {
@@ -60,15 +103,15 @@ html[data-theme="gentler"] #clock {
 html[data-theme="gentler"] .back-btn {
   display: inline-grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: var(--surface);
   box-shadow: var(--lift);
   color: var(--text);
   font-size: 18px;
   padding: 0;
-  margin-right: 8px;
+  margin: 0 4px 0 0;
 }
 
 html[data-theme="gentler"] .slot-label {
@@ -373,19 +416,19 @@ html[data-theme="gentler"] .routine-card {
   box-shadow: var(--lift);
 }
 
-html[data-theme="gentler"] .routine-cell:nth-child(4n + 1) .routine-card {
+html[data-theme="gentler"] .routine-cell[data-tone="1"] .routine-card {
   background: #e7e0ff;
 }
 
-html[data-theme="gentler"] .routine-cell:nth-child(4n + 2) .routine-card {
+html[data-theme="gentler"] .routine-cell[data-tone="2"] .routine-card {
   background: #d9f3e8;
 }
 
-html[data-theme="gentler"] .routine-cell:nth-child(4n + 3) .routine-card {
+html[data-theme="gentler"] .routine-cell[data-tone="3"] .routine-card {
   background: #ffe4ec;
 }
 
-html[data-theme="gentler"] .routine-cell:nth-child(4n + 4) .routine-card {
+html[data-theme="gentler"] .routine-cell[data-tone="4"] .routine-card {
   background: #fff0d6;
 }
 
@@ -632,19 +675,19 @@ html[data-theme="gentler"][data-mode="dark"] .ex.done .ex-spec,
 html[data-theme="gentler"][data-mode="dark"] .ex.done .ex-notes {
   color: #64b896;
 }
-html[data-theme="gentler"][data-mode="dark"] .routine-cell:nth-child(4n + 1) .routine-card,
+html[data-theme="gentler"][data-mode="dark"] .routine-cell[data-tone="1"] .routine-card,
 html[data-theme="gentler"][data-mode="dark"] .landing-card:nth-child(1) {
   background: #2c2548;
 }
-html[data-theme="gentler"][data-mode="dark"] .routine-cell:nth-child(4n + 2) .routine-card,
+html[data-theme="gentler"][data-mode="dark"] .routine-cell[data-tone="2"] .routine-card,
 html[data-theme="gentler"][data-mode="dark"] .landing-card:nth-child(3) {
   background: #183329;
 }
-html[data-theme="gentler"][data-mode="dark"] .routine-cell:nth-child(4n + 3) .routine-card,
+html[data-theme="gentler"][data-mode="dark"] .routine-cell[data-tone="3"] .routine-card,
 html[data-theme="gentler"][data-mode="dark"] .landing-card:nth-child(2) {
   background: #3a1e2a;
 }
-html[data-theme="gentler"][data-mode="dark"] .routine-cell:nth-child(4n + 4) .routine-card {
+html[data-theme="gentler"][data-mode="dark"] .routine-cell[data-tone="4"] .routine-card {
   background: #352a17;
 }
 

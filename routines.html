@@ -20,71 +20,76 @@
   </head>
   <body>
     <header>
-      <a href="index.html" class="back-btn">←</a>
-      <button type="button" class="logo" data-mode-toggle title="Toggle dark mode">Kinetic</button>
+      <a href="index.html" class="back-btn" aria-label="Back">←</a>
+      <div class="header-title">
+        <a href="index.html" class="logo" aria-label="Kinetic home">Kinetic</a>
+        <h1 class="page-name">Routines</h1>
+      </div>
       <div class="header-end">
-        <div class="theme-switch" role="group" aria-label="Theme">
-          <button type="button" data-theme-option="gentler">Gentler</button>
-          <button type="button" data-theme-option="kinetic">Kinetic</button>
-          <button type="button" data-theme-option="things">Things</button>
-        </div>
+        <button type="button" class="mode-toggle" data-mode-toggle aria-label="Dark mode"></button>
         <div id="clock">--:--</div>
       </div>
     </header>
 
-    <div class="container">
+    <div class="container routines-page">
 
-      <div class="session-divider routines-divider">My routines</div>
-      <div class="routines" id="routines"></div>
+      <div class="routines" id="routines" role="list" aria-label="Routines"></div>
       <button type="button" class="routines-toggle" id="routines-toggle" onclick="toggleShowAll()">Show all routines</button>
+      <button type="button" class="routines-toggle routines-start hidden" id="session-start" onclick="startCustom()">+ Build your own routine</button>
 
-      <!-- SESSION (top) -->
-      <div class="session-divider">Your session</div>
-
-      <div class="progress-wrap">
-        <div class="progress-bar">
-          <div class="progress-fill" id="builder-prog-fill" style="width: 0%"></div>
+      <section id="session-block" class="session-block hidden" aria-labelledby="session-title">
+        <div class="progress-wrap session-head">
+          <div class="session-head-row">
+            <h2 class="session-title" id="session-title">Custom routine</h2>
+            <span class="progress-text" id="builder-prog-text">0 / 0 done</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="builder-prog-fill" style="width: 0%"></div>
+          </div>
+          <div class="session-actions">
+            <button type="button" class="session-action session-edit" id="session-edit" onclick="toggleEdit()" aria-expanded="false" aria-controls="session-add">Edit</button>
+            <button type="button" class="session-action" id="session-untick" onclick="untickAll()">Untick all</button>
+            <button type="button" class="session-action" id="session-clear" onclick="clearSession()">Clear</button>
+          </div>
         </div>
-        <div class="progress-text" id="builder-prog-text">0 / 0 done</div>
-      </div>
+        <div id="session-list"></div>
 
-      <div id="session-list">
-        <div class="empty-session">no exercises yet — search below to add</div>
-      </div>
+        <div id="session-add" class="session-add hidden">
+          <div class="session-divider">Add exercises</div>
+          <div class="search-section">
+            <div class="filter-pills" id="filter-pills" role="group" aria-label="Filter by joint">
+              <button type="button" class="filter-pill active" data-filter="All" aria-pressed="true">All</button>
+              <button type="button" class="filter-pill" data-filter="Knee" aria-pressed="false">Knee</button>
+              <button type="button" class="filter-pill" data-filter="Hip" aria-pressed="false">Hip</button>
+              <button type="button" class="filter-pill" data-filter="Shoulder" aria-pressed="false">Shoulder</button>
+              <button type="button" class="filter-pill" data-filter="Ankle" aria-pressed="false">Ankle</button>
+              <button type="button" class="filter-pill" data-filter="Core" aria-pressed="false">Core</button>
+              <button type="button" class="filter-pill" data-filter="Full Body" aria-pressed="false">Full Body</button>
+              <button type="button" class="filter-pill" data-filter="Posture" aria-pressed="false">Posture</button>
+              <button type="button" class="filter-pill" data-filter="Stretch" aria-pressed="false">Stretch</button>
+            </div>
 
-      <button class="reset-btn" onclick="resetBuilderDone()">Reset session</button>
+            <div class="search-wrap">
+              <input
+                type="search"
+                id="search-input"
+                class="search-input"
+                placeholder="search stability exercises..."
+                aria-label="Search stability exercises"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+              />
+            </div>
 
-      <!-- SEARCH (below session) -->
-      <div class="search-section">
-        <div class="filter-pills" id="filter-pills">
-          <button type="button" class="filter-pill active" data-filter="All">All</button>
-          <button type="button" class="filter-pill" data-filter="Knee">Knee</button>
-          <button type="button" class="filter-pill" data-filter="Hip">Hip</button>
-          <button type="button" class="filter-pill" data-filter="Shoulder">Shoulder</button>
-          <button type="button" class="filter-pill" data-filter="Ankle">Ankle</button>
-          <button type="button" class="filter-pill" data-filter="Core">Core</button>
-          <button type="button" class="filter-pill" data-filter="Full Body">Full Body</button>
-          <button type="button" class="filter-pill" data-filter="Posture">Posture</button>
-          <button type="button" class="filter-pill" data-filter="Stretch">Stretch</button>
+            <div id="search-results" class="search-results"></div>
+          </div>
+          <button type="button" class="session-action session-done-bottom" onclick="setEditing(false)">Done editing</button>
         </div>
+      </section>
 
-        <div class="search-wrap">
-          <input
-            type="text"
-            id="search-input"
-            class="search-input"
-            placeholder="search stability exercises..."
-            autocomplete="off"
-            autocorrect="off"
-            autocapitalize="off"
-            spellcheck="false"
-          />
-        </div>
-
-        <div id="search-results" class="search-results"></div>
-      </div>
-
-      <a class="archive-link" href="plans.html">Past plans and archived rehab</a>
+      <a class="archive-link" href="plans.html">Archive: past plans and rehab</a>
     </div>
 
     <button class="contact-btn" onclick="openContact()">Contact</button>

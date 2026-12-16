@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kinetic</title>
+    <title>Kinetic — Home</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@700;800&display=swap" />
@@ -15,41 +15,52 @@
     <link rel="icon" type="image/png" href="kinetic.png" />
     <link rel="apple-touch-icon" href="kinetic.png" />
   </head>
-  <body class="landing">
+  <body class="landing" data-timer-when-running>
     <header>
-      <button type="button" class="logo" data-mode-toggle title="Toggle dark mode">Kinetic</button>
+      <div class="header-title">
+        <a href="index.html" class="logo" aria-label="Kinetic home">Kinetic</a>
+        <h1 class="page-name">Home</h1>
+      </div>
       <div class="header-end">
-        <div class="theme-switch" role="group" aria-label="Theme">
-          <button type="button" data-theme-option="gentler">Gentler</button>
-          <button type="button" data-theme-option="kinetic">Kinetic</button>
-          <button type="button" data-theme-option="things">Things</button>
-        </div>
+        <button type="button" class="mode-toggle" data-mode-toggle aria-label="Dark mode"></button>
         <div id="clock">--:--</div>
       </div>
     </header>
 
     <div class="container">
-      <div class="landing-cards">
+      <nav class="landing-cards" aria-label="Sections">
         <a href="builder.html" class="landing-card">
-          <!-- <div class="card-eyebrow">BUILD</div> -->
           <div class="card-title">Library</div>
-          <div class="card-desc">Mix &amp; match your own.</div>
-          <span class="card-arrow">→</span>
+          <div class="card-desc">Find any exercise by name or muscle and build your own session.</div>
+          <span class="card-arrow" aria-hidden="true">→</span>
         </a>
         <a href="routines.html" class="landing-card">
           <div class="card-title">Routines</div>
-          <div class="card-desc">Daily routines and stretches.</div>
-          <span class="card-arrow">→</span>
+          <div class="card-desc">Short daily routines and stretches. Pick one and tick it off.</div>
+          <span class="card-arrow" aria-hidden="true">→</span>
         </a>
         <a href="premade.html" class="landing-card">
-          <!-- <div class="card-eyebrow">PREMADE</div> -->
-          <div class="card-title">Premade</div>
-          <div class="card-desc">Follow the plan.</div>
-          <span class="card-arrow">→</span>
+          <div class="card-title">Weekly program</div>
+          <div class="card-desc">A set workout for each day of the week.</div>
+          <span class="card-arrow" aria-hidden="true">→</span>
         </a>
+      </nav>
+
+      <a href="plans.html" class="landing-archive">
+        <span class="landing-archive-title">Archive</span>
+        <span class="landing-archive-desc">Past plans and old rehab, read-only.</span>
+        <span class="card-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <div class="landing-settings">
+        <span class="landing-settings-label" id="theme-label">Theme</span>
+        <div class="theme-switch" role="group" aria-labelledby="theme-label">
+          <button type="button" data-theme-option="gentler">Gentler</button>
+          <button type="button" data-theme-option="kinetic">Kinetic</button>
+          <button type="button" data-theme-option="things">Things</button>
+        </div>
       </div>
     </div>
-
     <button class="contact-btn" onclick="openContact()">Contact</button>
 
     <div
@@ -97,6 +108,7 @@
       </div>
     </div>
 
+    <script src="extras.js"></script>
     <script>
       function updateClock() {
         var now = new Date();

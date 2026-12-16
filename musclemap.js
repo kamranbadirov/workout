@@ -717,11 +717,11 @@
       if (state.selected) parts.push(info(state.selected).name);
       else if (isZoomed() && state.region) parts.push(REGIONS[state.region] || state.region);
       if (!parts.length) {
-        label.textContent = state.mode === "stiff" ? "Tap the spot that feels stiff" : "Tap a body part to zoom in";
-        label.classList.add("is-hint");
+        label.textContent = "";
+        label.hidden = true;
       } else {
         label.textContent = parts.join(" · ");
-        label.classList.remove("is-hint");
+        label.hidden = false;
       }
     }
 

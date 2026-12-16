@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kinetic — Plans</title>
+    <title>Kinetic — Archive</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@700;800&display=swap" />
@@ -16,22 +16,21 @@
     <link rel="apple-touch-icon" href="kinetic.png" />
 
   </head>
-  <body data-no-timer>
+  <body data-timer-when-running>
     <header>
-      <a href="index.html" class="back-btn">←</a>
-      <button type="button" class="logo" data-mode-toggle title="Toggle dark mode">Kinetic</button>
+      <a href="index.html" class="back-btn" aria-label="Back">←</a>
+      <div class="header-title">
+        <a href="index.html" class="logo" aria-label="Kinetic home">Kinetic</a>
+        <h1 class="page-name">Archive</h1>
+      </div>
       <div class="header-end">
-        <div class="theme-switch" role="group" aria-label="Theme">
-          <button type="button" data-theme-option="gentler">Gentler</button>
-          <button type="button" data-theme-option="kinetic">Kinetic</button>
-          <button type="button" data-theme-option="things">Things</button>
-        </div>
+        <button type="button" class="mode-toggle" data-mode-toggle aria-label="Dark mode"></button>
         <div id="clock">--:--</div>
       </div>
     </header>
 
-    <div class="container">
-      <h1 class="page-title">Past plans</h1>
+    <div class="container archive-page">
+      <p class="archive-intro">Past plans and finished rehab. Read only.</p>
       <div id="plans"></div>
     </div>
 
