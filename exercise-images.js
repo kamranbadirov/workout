@@ -272,6 +272,14 @@ Object.assign(window.EXERCISE_IMAGES, {
   "Prone W Raise": { photo: "images/ai/prone-w-raise.jpg", credit: { by: "AI-generated (Gemini)" } },
   "Scapular Dip": { photo: "images/ai/scapular-dip.jpg", credit: { by: "AI-generated (Gemini)" } },
   "YTW Raise": { photo: "images/ai/ytw-raise.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Frog Pump": { photo: "images/ai/frog-pump.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Hip Hinge (drill)": { photo: "images/ai/hip-hinge-drill.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Fire Hydrant": { photo: "images/ai/fire-hydrant.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Scapular Wall Slide": { photo: "images/ai/scapular-wall-slide.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Wall Slide with Reach": { photo: "images/ai/wall-slide-with-reach.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Heel-to-Toe Walk": { photo: "images/ai/heel-to-toe-walk.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Heel Walk": { photo: "images/ai/heel-walk.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Tibialis Raise": { photo: "images/ai/tibialis-raise.jpg", credit: { by: "AI-generated (Gemini)" } },
 });
 
 (function (K) {
