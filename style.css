@@ -1597,6 +1597,14 @@ body.has-timer {
   color: var(--muted);
 }
 
+.plan-phase + .plan-title {
+  margin-top: 28px;
+}
+
+.plan-summary {
+  margin-bottom: 12px;
+}
+
 .plan-rules {
   margin: 16px 0 20px;
   border: 1px solid var(--line);
@@ -1640,6 +1648,26 @@ body.has-timer {
   cursor: pointer;
 }
 
+.plan-phase summary::-webkit-details-marker {
+  display: none;
+}
+
+.plan-phase summary::after {
+  content: "";
+  flex-shrink: 0;
+  align-self: center;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(-45deg);
+  transition: transform 0.15s;
+}
+
+.plan-phase[open] summary::after {
+  transform: rotate(45deg);
+}
+
 .plan-phase-name {
   font-size: 16px;
   font-weight: 600;
@@ -1648,6 +1676,7 @@ body.has-timer {
 
 .plan-phase-when {
   flex-shrink: 0;
+  margin-left: auto;
   font-size: var(--fs-xs);
   color: var(--muted);
 }
@@ -1672,6 +1701,17 @@ body.has-timer {
   flex-shrink: 0;
   font-size: var(--fs-sm);
   color: var(--accent);
+}
+
+@media (max-width: 400px) {
+  .plan-row-head {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .plan-row-spec {
+    flex-shrink: 1;
+  }
 }
 
 .plan-row-note {
