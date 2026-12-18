@@ -50,8 +50,12 @@
         <div id="session-list"></div>
       </section>
 
-      <section class="search-section library-tool map-section" id="map-section" aria-labelledby="map-heading">
-        <h2 class="library-heading" id="map-heading">Find by muscle</h2>
+      <div class="tabs library-tabs" id="library-tabs" role="group" aria-label="Library view">
+        <button type="button" class="tab active" id="tab-map" data-library-tab="map-section" aria-pressed="true">By muscle</button>
+        <button type="button" class="tab" id="tab-browse" data-library-tab="browse-section" aria-pressed="false">All exercises</button>
+      </div>
+
+      <section class="search-section library-tool map-section" id="map-section" aria-labelledby="tab-map">
         <p class="library-hint" id="map-hint">Tap an area of the body, then a muscle, or type its name. You get moves that make it stronger.</p>
 
         <div class="tabs map-modes" role="group" aria-label="Map mode">
@@ -79,8 +83,7 @@
         <div class="map-panel hidden" id="muscle-panel" aria-live="polite"></div>
       </section>
 
-      <section class="search-section library-tool" id="browse-section" aria-labelledby="browse-heading">
-        <h2 class="library-heading" id="browse-heading">Browse all exercises</h2>
+      <section class="search-section library-tool" id="browse-section" aria-labelledby="tab-browse" hidden>
         <p class="library-hint">Search by name or pick a tag. Tap an exercise to add it to your session.</p>
 
         <div class="search-wrap">
