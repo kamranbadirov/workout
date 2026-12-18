@@ -19,6 +19,7 @@
 
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header>
       <a href="index.html" class="back-btn" aria-label="Back">←</a>
       <div class="header-title">
@@ -30,7 +31,7 @@
       </div>
     </header>
 
-    <div class="container routines-page">
+    <main id="main" tabindex="-1" class="container routines-page">
 
       <div class="routines" id="routines" role="list" aria-label="Routines"></div>
       <button type="button" class="routines-toggle" id="routines-toggle" onclick="toggleShowAll()">Show all routines</button>
@@ -56,16 +57,18 @@
         <div id="session-add" class="session-add hidden">
           <div class="session-divider">Add exercises</div>
           <div class="search-section">
-            <div class="filter-pills" id="filter-pills" role="group" aria-label="Filter by joint">
-              <button type="button" class="filter-pill active" data-filter="All" aria-pressed="true">All</button>
-              <button type="button" class="filter-pill" data-filter="Knee" aria-pressed="false">Knee</button>
-              <button type="button" class="filter-pill" data-filter="Hip" aria-pressed="false">Hip</button>
-              <button type="button" class="filter-pill" data-filter="Shoulder" aria-pressed="false">Shoulder</button>
-              <button type="button" class="filter-pill" data-filter="Ankle" aria-pressed="false">Ankle</button>
-              <button type="button" class="filter-pill" data-filter="Core" aria-pressed="false">Core</button>
-              <button type="button" class="filter-pill" data-filter="Full Body" aria-pressed="false">Full Body</button>
-              <button type="button" class="filter-pill" data-filter="Posture" aria-pressed="false">Posture</button>
-              <button type="button" class="filter-pill" data-filter="Stretch" aria-pressed="false">Stretch</button>
+            <div class="filter-pills-wrap" id="filter-pills-wrap">
+              <div class="filter-pills" id="filter-pills" role="group" aria-label="Filter by joint">
+                <button type="button" class="filter-pill active" data-filter="All" aria-pressed="true">All</button>
+                <button type="button" class="filter-pill" data-filter="Knee" aria-pressed="false">Knee</button>
+                <button type="button" class="filter-pill" data-filter="Hip" aria-pressed="false">Hip</button>
+                <button type="button" class="filter-pill" data-filter="Shoulder" aria-pressed="false">Shoulder</button>
+                <button type="button" class="filter-pill" data-filter="Ankle" aria-pressed="false">Ankle</button>
+                <button type="button" class="filter-pill" data-filter="Core" aria-pressed="false">Core</button>
+                <button type="button" class="filter-pill" data-filter="Full Body" aria-pressed="false">Full Body</button>
+                <button type="button" class="filter-pill" data-filter="Posture" aria-pressed="false">Posture</button>
+                <button type="button" class="filter-pill" data-filter="Stretch" aria-pressed="false">Stretch</button>
+              </div>
             </div>
 
             <div class="search-wrap">
@@ -89,21 +92,21 @@
       </section>
 
       <a class="archive-link" href="plans.html">Archive: past plans and rehab</a>
-    </div>
+    </main>
 
     <button class="contact-btn" onclick="openContact()">Contact</button>
     <div class="contact-overlay" id="contact-overlay" onclick="closeContact(event)">
-      <div class="contact-modal">
+      <div class="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-title">
         <div class="contact-header">
-          <span class="contact-title">Get in touch</span>
-          <button class="contact-close" onclick="closeContact()">×</button>
+          <span class="contact-title" id="contact-title">Get in touch</span>
+          <button type="button" class="contact-close" onclick="closeContact()" aria-label="Close">×</button>
         </div>
         <form id="contact-form" onsubmit="submitContact(event)">
           <input type="hidden" name="access_key" value="8ed04ea0-6265-4629-af50-b87884f7a27f">
           <input type="hidden" name="subject" value="KINETIC — Contact">
-          <input class="contact-input" type="text"  name="name"    placeholder="your name"  required autocomplete="off" />
-          <input class="contact-input" type="email" name="email"   placeholder="your email" required autocomplete="off" />
-          <textarea class="contact-input contact-textarea" name="message" placeholder="message" required></textarea>
+          <input class="contact-input" type="text"  name="name" aria-label="Your name" placeholder="your name" required autocomplete="name" />
+          <input class="contact-input" type="email" name="email" aria-label="Your email" placeholder="your email" required autocomplete="email" />
+          <textarea class="contact-input contact-textarea" name="message" aria-label="Message" placeholder="message" required></textarea>
           <button class="contact-submit" type="submit">send →</button>
         </form>
         <div class="contact-success" id="contact-success">message sent ✓</div>

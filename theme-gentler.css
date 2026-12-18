@@ -5,7 +5,7 @@ html[data-theme="gentler"] {
   --line: #e4ddf3;
   --line-strong: #d6cdee;
   --line-hover: #c4b8e6;
-  --muted: #7c7491;
+  --muted: #675f7e;
   --text: #2d2541;
   --accent: #6c4df0;
   --accent-soft: #ece6ff;
@@ -138,7 +138,7 @@ html[data-theme="gentler"] .tab:hover {
 
 html[data-theme="gentler"] .tab.active {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 html[data-theme="gentler"] .progress-wrap {
@@ -193,25 +193,24 @@ html[data-theme="gentler"] .ex.done {
   box-shadow: none;
 }
 
-html[data-theme="gentler"] .ex.done .ex-head {
-  text-decoration: none;
-}
-
 html[data-theme="gentler"] .ex.done .ex-name {
-  color: #2a7d5e;
+  color: #1f6f52;
+  text-decoration: none;
 }
 
 html[data-theme="gentler"] .ex.done .ex-spec,
 html[data-theme="gentler"] .ex.done .ex-notes {
-  color: #5c9c83;
+  color: #2b7658;
 }
 
 html[data-theme="gentler"] .ex-head {
   padding: 16px 14px 16px 16px;
 }
 
-html[data-theme="gentler"] .ex-head:hover .ex-name {
-  color: var(--text);
+@media (hover: hover) {
+  html[data-theme="gentler"] .ex-head:hover .ex-name {
+    color: var(--text);
+  }
 }
 
 html[data-theme="gentler"] .ex-num {
@@ -241,11 +240,13 @@ html[data-theme="gentler"] .ex-spec {
 
 html[data-theme="gentler"] .ex-done-btn::before {
   inset: 6px;
-  border: 2px solid var(--line-hover);
+  border: 2px solid var(--muted);
 }
 
-html[data-theme="gentler"] .ex-done-btn:hover::before {
-  border-color: var(--mint);
+@media (hover: hover) {
+  html[data-theme="gentler"] .ex-done-btn:hover::before {
+    border-color: var(--mint);
+  }
 }
 
 html[data-theme="gentler"] .ex.done .ex-done-btn {
@@ -254,16 +255,16 @@ html[data-theme="gentler"] .ex.done .ex-done-btn {
 }
 
 html[data-theme="gentler"] .ex.done .ex-done-btn::before {
-  background: var(--mint);
-  border-color: var(--mint);
+  background: #237354;
+  border-color: #237354;
 }
 
 html[data-theme="gentler"] .ex-delete-btn {
-  opacity: 0.45;
+  opacity: 1;
 }
 
 html[data-theme="gentler"] .drag-handle {
-  color: var(--line-hover);
+  color: var(--muted);
   opacity: 1;
 }
 
@@ -390,6 +391,12 @@ html[data-theme="gentler"] .routines {
   gap: 10px;
 }
 
+@media (max-width: 359px) {
+  html[data-theme="gentler"] .routines {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 html[data-theme="gentler"] .routine-card {
   border: none;
   border-radius: 22px;
@@ -458,7 +465,7 @@ html[data-theme="gentler"] .filter-pill {
 
 html[data-theme="gentler"] .filter-pill.active {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 html[data-theme="gentler"] .search-input {
@@ -506,13 +513,13 @@ html[data-theme="gentler"] .result-muscle {
 html[data-theme="gentler"] .result-add {
   border: none;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   width: 28px;
   height: 28px;
 }
 
 html[data-theme="gentler"] .result-item:hover .result-add {
-  color: #fff;
+  color: var(--on-accent);
 }
 
 html[data-theme="gentler"] .landing-card {
@@ -570,13 +577,10 @@ html[data-theme="gentler"] .contact-title {
 
 html[data-theme="gentler"] .contact-submit {
   border-radius: 999px;
-  color: #fff;
+  color: var(--on-accent);
 }
 
 @media (max-width: 480px) {
-  html[data-theme="gentler"] .ex-notes {
-    padding-left: 70px;
-  }
   html[data-theme="gentler"] .routine-card {
     min-height: 96px;
   }
@@ -593,6 +597,7 @@ html[data-theme="gentler"] .landing-card {
   grid-template-columns: 1fr auto;
   column-gap: 16px;
   row-gap: 4px;
+  align-content: start;
 }
 
 html[data-theme="gentler"] .landing-card .card-title,
@@ -625,7 +630,7 @@ html[data-theme="gentler"] .theme-switch button {
 
 html[data-theme="gentler"] .theme-switch button.active {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 html[data-theme="gentler"][data-mode="dark"] {
@@ -639,6 +644,7 @@ html[data-theme="gentler"][data-mode="dark"] {
   --muted: #a89fbd;
   --text: #f1ecfb;
   --accent: #8f78ff;
+  --on-accent: #17131f;
   --accent-soft: #2f2650;
   --mint: #4fd3a0;
   --mint-soft: #183329;
@@ -653,6 +659,13 @@ html[data-theme="gentler"][data-mode="dark"] .ex-rehab {
 }
 html[data-theme="gentler"][data-mode="dark"] .ex.done .ex-name {
   color: #7fe0b8;
+}
+html[data-theme="gentler"][data-mode="dark"] .ex.done .ex-done-btn {
+  color: var(--bg);
+}
+html[data-theme="gentler"][data-mode="dark"] .ex.done .ex-done-btn::before {
+  background: var(--mint);
+  border-color: var(--mint);
 }
 html[data-theme="gentler"][data-mode="dark"] .ex.done .ex-spec,
 html[data-theme="gentler"][data-mode="dark"] .ex.done .ex-notes {
