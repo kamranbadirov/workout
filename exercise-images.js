@@ -301,6 +301,15 @@ Object.assign(window.EXERCISE_IMAGES, {
   "Doorway Chest Stretch": { photo: "images/ai/doorway-chest-stretch.jpg", credit: { by: "AI-generated (Gemini)" } },
   "Sleeper Stretch": { photo: "images/ai/sleeper-stretch.jpg", credit: { by: "AI-generated (Gemini)" } },
   "Supine Chin Tuck Head Lift": { photo: "images/ai/supine-chin-tuck-head-lift.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Wall sits (60–70°)": { photo: "images/ai/wall-sits-60-70.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Triceps Foam Roll": { photo: "images/ai/triceps-foam-roll.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Upper Arm Ball Release": { photo: "images/ai/upper-arm-ball-release.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Pec Ball Release": { photo: "images/ai/pec-ball-release.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Very light band row": { photo: "images/ai/very-light-band-row.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Bench Lat Stretch": { photo: "images/ai/bench-lat-stretch.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Rear Shoulder Ball Release": { photo: "images/ai/rear-shoulder-ball-release.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Supine Neck Extension (towel roll)": { photo: "images/ai/supine-neck-extension-towel-roll.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Suboccipital Ball Release": { photo: "images/ai/suboccipital-ball-release.jpg", credit: { by: "AI-generated (Gemini)" } },
 });
 
 (function (K) {
