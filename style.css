@@ -159,8 +159,11 @@ header {
 }
 
 .ex.done .ex-head {
-  text-decoration: line-through;
   color: var(--muted);
+}
+
+.ex.done .ex-name {
+  text-decoration: line-through;
 }
 
 .ex-head {

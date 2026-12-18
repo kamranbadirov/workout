@@ -193,12 +193,9 @@ html[data-theme="gentler"] .ex.done {
   box-shadow: none;
 }
 
-html[data-theme="gentler"] .ex.done .ex-head {
-  text-decoration: none;
-}
-
 html[data-theme="gentler"] .ex.done .ex-name {
   color: #1f6f52;
+  text-decoration: none;
 }
 
 html[data-theme="gentler"] .ex.done .ex-spec,

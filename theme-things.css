@@ -175,7 +175,7 @@ html[data-theme="things"] .ex.done {
   opacity: 1;
 }
 
-html[data-theme="things"] .ex.done .ex-head {
+html[data-theme="things"] .ex.done .ex-name {
   text-decoration: none;
 }
 
