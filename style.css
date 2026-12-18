@@ -2584,10 +2584,11 @@ html[data-theme][data-mode="dark"] :is(.routines-page, .program-page) .ex:not(.d
     font-size: 0.85em;
   }
   html[data-theme] :is(.routines-page, .program-page, .library) .spec-edit-input {
-    grid-area: spec;
-    width: 100%;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: auto;
     min-height: 44px;
-    margin: -10px 0;
+    margin: 0 var(--ex-pad) 0 0;
     padding: 8px 10px;
     border: 1px solid var(--accent);
     border-radius: 8px;
