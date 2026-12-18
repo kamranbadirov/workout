@@ -138,7 +138,7 @@ html[data-theme="gentler"] .tab:hover {
 
 html[data-theme="gentler"] .tab.active {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 html[data-theme="gentler"] .progress-wrap {
@@ -465,7 +465,7 @@ html[data-theme="gentler"] .filter-pill {
 
 html[data-theme="gentler"] .filter-pill.active {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 html[data-theme="gentler"] .search-input {
@@ -513,13 +513,13 @@ html[data-theme="gentler"] .result-muscle {
 html[data-theme="gentler"] .result-add {
   border: none;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   width: 28px;
   height: 28px;
 }
 
 html[data-theme="gentler"] .result-item:hover .result-add {
-  color: #fff;
+  color: var(--on-accent);
 }
 
 html[data-theme="gentler"] .landing-card {
