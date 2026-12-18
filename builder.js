@@ -160,7 +160,7 @@ function renderResults() {
     return;
   }
 
-  var html = '<div class="results-count">' + shownResults.length + " exercises</div>";
+  var html = '<div class="results-count">' + shownResults.length + (shownResults.length === 1 ? " exercise" : " exercises") + "</div>";
   var shown = resultsShowAll ? shownResults : shownResults.slice(0, LIST_PREVIEW);
   shown.forEach(function (ex, i) {
     html += resultRowHtml(ex, i);
@@ -695,7 +695,7 @@ function renderMusclePanel() {
   if (!list.length) {
     html += '<div class="results-empty">No ' + (mapMode === "stiff" ? "stretches or releases" : "strength moves") + " tagged for this muscle yet</div>";
   } else {
-    html += '<div class="results-count">' + list.length + (mapMode === "stiff" ? " moves that ease it" : " moves that strengthen it") + " · tap to add</div>";
+    html += '<div class="results-count">' + list.length + (mapMode === "stiff" ? (list.length === 1 ? " move that eases it" : " moves that ease it") : (list.length === 1 ? " move that strengthens it" : " moves that strengthen it")) + " · tap to add</div>";
     var shown = mapShowAll ? list : list.slice(0, MAP_PREVIEW);
     shown.forEach(function (row, i) {
       var extra = mapMode === "stiff" && ids.length > 1 ? "for " + shortName(row.id).toLowerCase() : "";
@@ -738,6 +738,10 @@ function renderMuscleSuggest() {
   var input = document.getElementById("muscle-search");
   var box = document.getElementById("muscle-suggest");
   var hits = findMuscles(input.value);
+  if (!hits.length && input.value.trim()) {
+    box.innerHTML = '<div class="results-empty">No muscle found</div>';
+    return hits;
+  }
   box.innerHTML = hits
     .map(function (m) {
       return (
