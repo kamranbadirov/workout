@@ -719,6 +719,11 @@ body.landing header {
   color: var(--text);
 }
 
+html[data-theme="kinetic"] .back-btn {
+  font-size: 32px;
+  color: var(--text);
+}
+
 /* ─── BUILDER — FILTER PILLS ───────────────────────────────────────────────── */
 
 .filter-pills {
