@@ -103,6 +103,16 @@ function countInSession(name) {
   return session.filter(function(s) { return s.name === name; }).length;
 }
 
+var LIST_PREVIEW = 20;
+var resultsShowAll = false;
+
+function showAllResults() {
+  resultsShowAll = true;
+  renderResults();
+  var next = document.querySelectorAll('#search-results .result-item')[LIST_PREVIEW];
+  if (next) next.querySelector('.result-add').focus({ preventScroll: true });
+}
+
 function renderResults() {
   var el = document.getElementById('search-results');
   if (!editing) {
@@ -117,7 +127,8 @@ function renderResults() {
   }
 
   var html = '<div class="results-count">' + results.length + ' exercises · tap to add</div>';
-  results.forEach(function(ex) {
+  var shown = resultsShowAll ? results : results.slice(0, LIST_PREVIEW);
+  shown.forEach(function(ex) {
     var i = STABILITY_EXERCISES.indexOf(ex);
     var n = countInSession(ex.name);
     var tag = currentFilter !== 'All' && [].concat(ex.bodyPart).indexOf(currentFilter) !== -1
@@ -131,6 +142,9 @@ function renderResults() {
       + (n ? '✓ ' + n : '+') + '</button>'
       + '</div>';
   });
+  if (shown.length < results.length) {
+    html += '<button type="button" class="map-show-all" onclick="showAllResults()">Show all ' + results.length + '</button>';
+  }
   el.innerHTML = html;
 }
 
@@ -719,12 +733,14 @@ setInterval(updateClock, 10000);
 
 document.getElementById('search-input').addEventListener('input', function(e) {
   searchQuery = e.target.value;
+  resultsShowAll = false;
   renderResults();
 });
 
 document.querySelectorAll('#filter-pills .filter-pill').forEach(function(pill) {
   pill.addEventListener('click', function() {
     currentFilter = pill.dataset.filter;
+    resultsShowAll = false;
     document.querySelectorAll('#filter-pills .filter-pill').forEach(function(p) {
       p.classList.remove('active');
       p.setAttribute('aria-pressed', 'false');
