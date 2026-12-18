@@ -390,6 +390,12 @@ html[data-theme="gentler"] .routines {
   gap: 10px;
 }
 
+@media (max-width: 359px) {
+  html[data-theme="gentler"] .routines {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 html[data-theme="gentler"] .routine-card {
   border: none;
   border-radius: 22px;

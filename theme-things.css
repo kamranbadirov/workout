@@ -368,6 +368,7 @@ html[data-theme="things"] .routine-card {
   border: none;
   border-radius: 8px;
   padding: 12px;
+  min-height: 44px;
 }
 
 html[data-theme="things"] .routine-card:hover {

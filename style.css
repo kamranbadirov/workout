@@ -1722,6 +1722,7 @@ body.has-timer {
   width: 100%;
   margin-top: 10px;
   padding: 12px;
+  min-height: 44px;
   background: none;
   border: 1px solid var(--line);
   border-radius: 10px;
