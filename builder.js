@@ -73,7 +73,7 @@ function doneKey(id) {
 }
 
 function refreshAll(holdTools) {
-  var anchor = document.getElementById("map-section");
+  var anchor = document.getElementById("library-tabs");
   var before = anchor.getBoundingClientRect().top;
   saveSession();
   saveDoneState();
@@ -200,7 +200,9 @@ function setFilter(tag, jump) {
   renderResults();
   var active = document.querySelector("#filter-pills .filter-pill.active");
   if (active) active.scrollIntoView({ block: "nearest", inline: "nearest" });
-  if (jump) document.getElementById("browse-section").scrollIntoView({ behavior: smoothScroll(), block: "start" });
+  if (!jump) return;
+  showLibraryTab("browse-section");
+  document.getElementById("library-tabs").scrollIntoView({ behavior: smoothScroll(), block: "start" });
 }
 
 function paintPillFade() {
@@ -807,9 +809,31 @@ function initMuscleMap() {
   renderMusclePanel();
 }
 
+// ─── Library tabs ─────────────────────────────────────────────────────────────
+
+var LIBRARY_TAB_KEY = "kinetic-library-tab";
+
+function showLibraryTab(id) {
+  document.querySelectorAll("[data-library-tab]").forEach(function (btn) {
+    var on = btn.dataset.libraryTab === id;
+    btn.classList.toggle("active", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    document.getElementById(btn.dataset.libraryTab).hidden = !on;
+  });
+  try {
+    localStorage.setItem(LIBRARY_TAB_KEY, id);
+  } catch (e) {}
+}
+
+document.getElementById("library-tabs").addEventListener("click", function (e) {
+  var btn = e.target.closest("[data-library-tab]");
+  if (btn) showLibraryTab(btn.dataset.libraryTab);
+});
+
 // ─── Init ─────────────────────────────────────────────────────────────────────
 
 loadSession();
+showLibraryTab(localStorage.getItem(LIBRARY_TAB_KEY) === "browse-section" ? "browse-section" : "map-section");
 renderPills();
 renderResults();
 renderSession();

@@ -1852,21 +1852,47 @@ html[data-theme] .session-divider + .search-section {
 
 .library .library-tool,
 html[data-theme] .library .library-tool {
-  margin-top: 28px;
+  margin-top: 0;
   padding: 20px 16px 16px;
   border: 1px solid var(--line);
   border-radius: 20px;
   background: color-mix(in srgb, var(--text) 3%, var(--bg));
 }
 
-.library-session.hidden + .library-tool,
-html[data-theme] .library-session.hidden + .library-tool {
-  margin-top: 0;
+.library .library-tool[hidden] {
+  display: none;
+}
+
+.library .library-tabs,
+html[data-theme] .library .library-tabs {
+  gap: 4px;
+  margin-bottom: 16px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.library .library-tabs .tab,
+html[data-theme] .library .library-tabs .tab {
+  padding: 10px 4px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.library .library-tabs .tab.active,
+html[data-theme] .library .library-tabs .tab.active {
+  background: var(--text);
+  color: var(--bg);
 }
 
 .library-session {
   margin-top: 0;
-  margin-bottom: 8px;
+  margin-bottom: 24px;
 }
 
 .library .session-head-row {
@@ -1900,14 +1926,6 @@ html[data-theme] .library-session.hidden + .library-tool {
   cursor: default;
   border-color: var(--line);
   color: var(--muted);
-}
-
-.library-heading {
-  margin: 0 0 4px;
-  font-size: 18px;
-  font-weight: 800;
-  line-height: 1.2;
-  color: var(--text);
 }
 
 .library-hint {
