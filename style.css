@@ -1126,44 +1126,6 @@ html[data-theme="kinetic"] .mode-toggle {
   display: none;
 }
 
-.landing-archive {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 2px 16px;
-  padding: 14px 24px;
-  border: 1px dashed var(--line-strong);
-  border-radius: 12px;
-  color: var(--text);
-  text-decoration: none;
-  transition: border-color 0.2s;
-}
-
-.landing-archive:hover {
-  border-color: var(--accent);
-}
-
-.landing-archive-title {
-  font-weight: 700;
-}
-
-.landing-archive-desc {
-  font-size: var(--fs-sm);
-  color: var(--muted);
-}
-
-.landing-archive-title,
-.landing-archive-desc {
-  grid-column: 1;
-}
-
-.landing-archive .card-arrow {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  position: static;
-  margin: 0;
-}
-
 .landing-settings {
   display: flex;
   align-items: center;

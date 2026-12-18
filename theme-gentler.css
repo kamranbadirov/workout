@@ -69,23 +69,6 @@ html[data-theme="gentler"] .mode-toggle {
   color: var(--text);
 }
 
-html[data-theme="gentler"] .landing-archive {
-  border: none;
-  border-radius: 20px;
-  background: var(--surface);
-  box-shadow: var(--lift);
-  padding: 16px 24px;
-}
-
-html[data-theme="gentler"] .landing-archive-title {
-  font-size: 17px;
-  font-weight: 900;
-}
-
-html[data-theme="gentler"] .landing-archive-desc {
-  font-weight: 600;
-}
-
 html[data-theme="gentler"] .landing-settings-label {
   font-size: 14px;
   font-weight: 800;
