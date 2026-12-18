@@ -323,6 +323,17 @@ Object.assign(window.EXERCISE_IMAGES, {
   "Step Down (controlled)": { photo: "images/ai/step-down-controlled.jpg", credit: { by: "AI-generated (Gemini)" } },
   "Eccentric Step-Down": { photo: "images/ai/step-down-controlled.jpg", credit: { by: "AI-generated (Gemini)" } },
   "VMO Squeeze (towel under knee)": { photo: "images/ai/vmo-squeeze-towel-under-knee.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Levator Scapulae Stretch": { photo: "images/ai/levator-scapulae-stretch.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Thread the Needle": { photo: "images/ai/thread-the-needle.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Thoracic Rotation Stretch": { photo: "images/ai/thoracic-rotation-stretch.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Thoracic rotation": { photo: "images/ai/thoracic-rotation-stretch.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Swiss Ball Back Stretch": { photo: "images/ai/swiss-ball-back-stretch.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Reverse Prayer Stretch": { photo: "images/ai/reverse-prayer-stretch.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Forearm Ball Release": { photo: "images/ai/forearm-ball-release.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Quadruped Scapular Protraction": { photo: "images/ai/quadruped-scapular-protraction.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "QL Ball Release": { photo: "images/ai/ql-ball-release.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Quadruped Thoracic Rotation": { photo: "images/ai/quadruped-thoracic-rotation.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Prayer Stretch": { photo: "images/ai/prayer-stretch.jpg", credit: { by: "AI-generated (Gemini)" } },
 });
 
 (function (K) {
