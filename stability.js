@@ -410,7 +410,16 @@ function setEditing(on) {
   btn.classList.toggle('is-on', on);
   document.getElementById('session-add').classList.toggle('hidden', !on);
   document.getElementById('session-block').classList.toggle('is-editing', on);
+  paintPillFade();
   refresh();
+}
+
+function paintPillFade() {
+  var box = document.getElementById('filter-pills');
+  var wrap = document.getElementById('filter-pills-wrap');
+  var max = box.scrollWidth - box.clientWidth;
+  wrap.classList.toggle('can-left', box.scrollLeft > 2);
+  wrap.classList.toggle('can-right', box.scrollLeft < max - 2);
 }
 
 function toggleEdit() {
@@ -736,6 +745,9 @@ document.getElementById('search-input').addEventListener('input', function(e) {
   resultsShowAll = false;
   renderResults();
 });
+
+document.getElementById('filter-pills').addEventListener('scroll', paintPillFade, { passive: true });
+window.addEventListener('resize', paintPillFade);
 
 document.querySelectorAll('#filter-pills .filter-pill').forEach(function(pill) {
   pill.addEventListener('click', function() {

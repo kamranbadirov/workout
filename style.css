@@ -1874,6 +1874,7 @@ html[data-theme] .library .library-tabs {
 
 .library .library-tabs .tab,
 html[data-theme] .library .library-tabs .tab {
+  min-height: 44px;
   padding: 10px 4px;
   border: none;
   border-radius: 999px;
@@ -1950,7 +1951,7 @@ html[data-theme] .library .library-tabs .tab.active {
   margin-bottom: 8px;
 }
 
-.library .filter-pills {
+:is(.library, .routines-page) .filter-pills {
   margin-bottom: 0;
   padding: 6px 0;
   scroll-padding-inline: 48px;
@@ -2240,6 +2241,9 @@ html[data-theme="things"] .library .ex-delete-btn {
 :is(.routines-page, .program-page) h2.session-title {
   font-size: 18px;
   line-height: 1.25;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
 }
 
 :is(.routines-page, .program-page) .session-actions {
@@ -2355,6 +2359,10 @@ html[data-theme] :is(.routines-page, .program-page) .result-item.in-session .res
 
 .program-page .tabs {
   margin-bottom: 16px;
+}
+
+.program-page .tab {
+  min-height: 44px;
 }
 
 .program-page .tab.is-today {
@@ -2663,5 +2671,12 @@ html[data-theme][data-mode="dark"] :is(.routines-page, .program-page) .ex:not(.d
   }
   html[data-theme="things"] :is(.routines-page, .program-page, .library) .ex-notes {
     padding-right: var(--ex-pad);
+  }
+}
+
+@media (max-width: 480px) {
+  html[data-theme] input.search-input {
+    min-height: 44px;
+    font-size: 16px;
   }
 }

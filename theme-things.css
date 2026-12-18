@@ -300,6 +300,11 @@ html[data-theme="things"] .session-divider {
   margin: 0 0 4px;
 }
 
+html[data-theme="things"] .session-divider {
+  padding-left: 0;
+  padding-right: 0;
+}
+
 html[data-theme="things"] .routines-divider {
   padding-top: 4px;
   color: var(--accent);
