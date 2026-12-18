@@ -255,6 +255,9 @@ Object.assign(window.EXERCISE_IMAGES, {
   "Upper Trap Ball Release": { photo: "https://images.pexels.com/photos/4498299/pexels-photo-4498299.jpeg?auto=compress&cs=tinysrgb&w=500", credit: { by: "kaboompics", license: "Pexels License", link: "https://www.pexels.com/photo/crop-woman-massaging-sore-neck-and-muscle-stretching-4498299/" } },
   "Clamshell": { photo: "images/ai/clamshell.jpg", credit: { by: "AI-generated (Gemini)" } },
   "Man-Maker": { photo: "images/ai/man-maker.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Landmine Press": { photo: "images/ai/landmine-press.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Reverse Hack Squat": { photo: "images/ai/reverse-hack-squat.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Suitcase Carry": { photo: "images/ai/suitcase-carry.jpg", credit: { by: "AI-generated (Gemini)" } },
 });
 
 (function (K) {
