@@ -5,7 +5,7 @@ html[data-theme="things"] {
   --line: #e5e5ea;
   --line-strong: #d1d1d6;
   --line-hover: #c7c7cc;
-  --muted: #86868b;
+  --muted: #6e6e73;
   --text: #1d1d1f;
   --accent: #2a7af2;
   --on-accent: #ffffff;
@@ -486,7 +486,7 @@ html[data-theme="things"] .card-desc {
 }
 
 html[data-theme="things"] .card-arrow {
-  color: var(--line-hover);
+  color: var(--muted);
   opacity: 1;
 }
 
@@ -525,7 +525,7 @@ html[data-theme="things"] .contact-title {
 }
 
 html[data-theme="things"] .contact-submit {
-  color: #fff;
+  color: var(--on-accent);
 }
 
 @media (max-width: 480px) {
@@ -591,6 +591,7 @@ html[data-theme="things"][data-mode="dark"] {
   --muted: #98989d;
   --text: #f2f2f7;
   --accent: #4c8ff7;
+  --on-accent: #0a0a0a;
   --done: #4c8ff7;
   --warn-surface: #2e1c1d;
   --warn-border: #4a2527;

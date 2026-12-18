@@ -5,7 +5,7 @@ html[data-theme="gentler"] {
   --line: #e4ddf3;
   --line-strong: #d6cdee;
   --line-hover: #c4b8e6;
-  --muted: #7c7491;
+  --muted: #675f7e;
   --text: #2d2541;
   --accent: #6c4df0;
   --accent-soft: #ece6ff;
@@ -570,7 +570,7 @@ html[data-theme="gentler"] .contact-title {
 
 html[data-theme="gentler"] .contact-submit {
   border-radius: 999px;
-  color: #fff;
+  color: var(--on-accent);
 }
 
 @media (max-width: 480px) {
@@ -625,7 +625,7 @@ html[data-theme="gentler"] .theme-switch button {
 
 html[data-theme="gentler"] .theme-switch button.active {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 html[data-theme="gentler"][data-mode="dark"] {
@@ -639,6 +639,7 @@ html[data-theme="gentler"][data-mode="dark"] {
   --muted: #a89fbd;
   --text: #f1ecfb;
   --accent: #8f78ff;
+  --on-accent: #17131f;
   --accent-soft: #2f2650;
   --mint: #4fd3a0;
   --mint-soft: #183329;
