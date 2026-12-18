@@ -258,6 +258,13 @@ Object.assign(window.EXERCISE_IMAGES, {
   "Landmine Press": { photo: "images/ai/landmine-press.jpg", credit: { by: "AI-generated (Gemini)" } },
   "Reverse Hack Squat": { photo: "images/ai/reverse-hack-squat.jpg", credit: { by: "AI-generated (Gemini)" } },
   "Suitcase Carry": { photo: "images/ai/suitcase-carry.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Hip Airplane": { photo: "images/ai/hip-airplane.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Lateral Step-Up": { photo: "images/ai/lateral-step-up.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Standing Hip External Rotation (band)": { photo: "images/ai/standing-hip-external-rotation-band.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Prone Y Raise": { photo: "images/ai/prone-y-raise.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Lower-trap Y raise": { photo: "images/ai/prone-y-raise.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Wall Angel": { photo: "images/ai/wall-angel.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Wall Slide": { photo: "images/ai/wall-slide.jpg", credit: { by: "AI-generated (Gemini)" } },
 });
 
 (function (K) {
