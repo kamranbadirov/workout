@@ -160,8 +160,10 @@ html[data-theme="things"] .ex {
   border-radius: 8px;
 }
 
-html[data-theme="things"] .ex:hover {
-  background: var(--mist);
+@media (hover: hover) {
+  html[data-theme="things"] .ex:hover {
+    background: var(--mist);
+  }
 }
 
 html[data-theme="things"] .ex-rehab,
@@ -188,8 +190,10 @@ html[data-theme="things"] .ex-head {
   gap: 10px;
 }
 
-html[data-theme="things"] .ex-head:hover .ex-name {
-  color: var(--text);
+@media (hover: hover) {
+  html[data-theme="things"] .ex-head:hover .ex-name {
+    color: var(--text);
+  }
 }
 
 html[data-theme="things"] .ex-num {
@@ -216,11 +220,13 @@ html[data-theme="things"] .ex-done-btn {
 
 html[data-theme="things"] .ex-done-btn::before {
   inset: 11px;
-  border: 1.5px solid var(--line-hover);
+  border: 1.5px solid var(--muted);
 }
 
-html[data-theme="things"] .ex-done-btn:hover::before {
-  border-color: var(--accent);
+@media (hover: hover) {
+  html[data-theme="things"] .ex-done-btn:hover::before {
+    border-color: var(--accent);
+  }
 }
 
 html[data-theme="things"] .ex.done .ex-done-btn {
@@ -236,9 +242,14 @@ html[data-theme="things"] .ex-delete-btn {
   opacity: 0;
 }
 
-html[data-theme="things"] .ex:hover .ex-delete-btn,
+@media (hover: hover) {
+  html[data-theme="things"] .ex:hover .ex-delete-btn {
+    opacity: 1;
+  }
+}
+
 html[data-theme="things"] .ex-delete-btn:focus-visible {
-  opacity: 0.6;
+  opacity: 1;
 }
 
 html[data-theme="things"] .drag-handle {
@@ -247,8 +258,10 @@ html[data-theme="things"] .drag-handle {
   opacity: 0;
 }
 
-html[data-theme="things"] .ex:hover .drag-handle {
-  opacity: 0.6;
+@media (hover: hover) {
+  html[data-theme="things"] .ex:hover .drag-handle {
+    opacity: 1;
+  }
 }
 
 html[data-theme="things"] .ex-notes {
@@ -528,18 +541,6 @@ html[data-theme="things"] .contact-submit {
   color: #fff;
 }
 
-@media (max-width: 480px) {
-  html[data-theme="things"] .ex-head {
-    grid-template-columns: auto 1fr auto auto;
-    grid-template-areas:
-      "done name del handle"
-      "done spec del handle";
-  }
-  html[data-theme="things"] .ex-notes {
-    padding-left: 53px;
-  }
-}
-
 html[data-theme="things"] .landing-card {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -641,7 +642,7 @@ html[data-theme="things"] .routines-page .routine-pin {
 
 html[data-theme="things"] :is(.routines-page, .program-page) .is-editing .ex-delete-btn,
 html[data-theme="things"] :is(.routines-page, .program-page) .is-editing .drag-handle {
-  opacity: 0.7;
+  opacity: 1;
 }
 
 html[data-theme="things"] :is(.routines-page, .program-page) .drag-handle {
@@ -650,19 +651,4 @@ html[data-theme="things"] :is(.routines-page, .program-page) .drag-handle {
 
 html[data-theme="things"] :is(.routines-page, .program-page) .ex-delete-btn {
   margin: -12px 0 -12px 0;
-}
-
-@media (max-width: 480px) {
-  html[data-theme="things"] :is(.routines-page, .program-page) .ex-head {
-    grid-template-columns: auto 1fr;
-    grid-template-areas:
-      "done name"
-      "done spec";
-  }
-  html[data-theme="things"] :is(.routines-page, .program-page) .is-editing .ex-head {
-    grid-template-columns: auto 1fr auto 28px;
-    grid-template-areas:
-      "done name del handle"
-      "done spec del handle";
-  }
 }
