@@ -20,8 +20,7 @@
 
 .mm-stage {
   position: relative;
-  height: min(64vh, 540px);
-  min-height: 380px;
+  height: clamp(320px, calc(100dvh - 450px), 540px);
   background: var(--mm-stage);
   border: 1px solid var(--line);
   border-radius: var(--mm-radius);
@@ -309,10 +308,10 @@
 }
 
 .mm-turn {
-  width: 40px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   flex-shrink: 0;
-  border: 1px solid var(--line);
+  border: 1px solid var(--muted);
   border-radius: 6px;
   background: var(--surface);
   color: var(--text);
@@ -366,10 +365,10 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 36px;
+  height: 44px;
   padding: 0 12px 0 8px;
   flex-shrink: 0;
-  border: 1px solid var(--line);
+  border: 1px solid var(--muted);
   border-radius: 6px;
   background: var(--surface);
   color: var(--muted);
@@ -385,7 +384,7 @@
   width: 26px;
   height: 16px;
   border-radius: 999px;
-  background: var(--line-strong);
+  background: var(--muted);
   transition: background 0.2s;
 }
 
@@ -450,6 +449,7 @@
 }
 
 .map-chip {
+  min-height: 44px;
   padding: 6px 12px;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -720,4 +720,37 @@ html[data-theme="things"] .map-panel-name {
 
 html[data-theme="things"] .map-panel-list {
   padding-top: 4px;
+}
+
+html[data-theme="gentler"] .map-chip.is-over {
+  color: #b8325a;
+}
+
+html[data-theme="things"] .map-chip.is-over {
+  color: #c9363b;
+}
+
+html[data-theme="things"][data-mode="dark"] .map-chip.is-over {
+  color: #f05a5f;
+}
+
+@media (max-width: 400px) {
+  html[data-theme] .library .map-panel {
+    padding: 12px 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .mm-bar {
+    flex-wrap: wrap;
+  }
+
+  .mm-dial {
+    flex: 1 1 0;
+  }
+
+  .mm-layer {
+    flex: 1 0 100%;
+    justify-content: center;
+  }
 }
