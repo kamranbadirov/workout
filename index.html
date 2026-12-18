@@ -16,6 +16,7 @@
     <link rel="apple-touch-icon" href="kinetic.png" />
   </head>
   <body class="landing" data-timer-when-running>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header>
       <div class="header-title">
         <a href="index.html" class="logo" aria-label="Kinetic home">Kinetic</a>
@@ -27,7 +28,7 @@
       </div>
     </header>
 
-    <div class="container">
+    <main id="main" tabindex="-1" class="container">
       <nav class="landing-cards" aria-label="Sections">
         <a href="builder.html" class="landing-card">
           <div class="card-title">Library</div>
@@ -54,7 +55,7 @@
           <button type="button" data-theme-option="things">Things</button>
         </div>
       </div>
-    </div>
+    </main>
     <button class="contact-btn" onclick="openContact()">Contact</button>
 
     <div

@@ -20,6 +20,7 @@
 
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header>
       <a href="index.html" class="back-btn" aria-label="Back">←</a>
       <div class="header-title">
@@ -31,7 +32,7 @@
       </div>
     </header>
 
-    <div class="container library">
+    <main id="main" tabindex="-1" class="container library">
 
       <section id="session-block" class="session-block library-session hidden" aria-labelledby="session-title">
         <div class="progress-wrap session-head">
@@ -107,7 +108,7 @@
         <div id="search-results" class="search-results"></div>
       </section>
 
-    </div>
+    </main>
 
     <button class="contact-btn" onclick="openContact()">Contact</button>
     <div class="contact-overlay" id="contact-overlay" onclick="closeContact(event)">

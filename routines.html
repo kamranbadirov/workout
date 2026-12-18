@@ -19,6 +19,7 @@
 
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header>
       <a href="index.html" class="back-btn" aria-label="Back">←</a>
       <div class="header-title">
@@ -30,7 +31,7 @@
       </div>
     </header>
 
-    <div class="container routines-page">
+    <main id="main" tabindex="-1" class="container routines-page">
 
       <div class="routines" id="routines" role="list" aria-label="Routines"></div>
       <button type="button" class="routines-toggle" id="routines-toggle" onclick="toggleShowAll()">Show all routines</button>
@@ -89,7 +90,7 @@
       </section>
 
       <a class="archive-link" href="plans.html">Archive: past plans and rehab</a>
-    </div>
+    </main>
 
     <button class="contact-btn" onclick="openContact()">Contact</button>
     <div class="contact-overlay" id="contact-overlay" onclick="closeContact(event)">

@@ -17,6 +17,7 @@
 
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header>
       <a href="index.html" class="back-btn" aria-label="Back">←</a>
       <div class="header-title">
@@ -28,7 +29,7 @@
       </div>
     </header>
 
-    <div class="container program-page">
+    <main id="main" tabindex="-1" class="container program-page">
       <div class="tabs" id="tab-container" role="group" aria-label="Day"></div>
 
       <p class="rest-note hidden" id="rest-note" role="status"></p>
@@ -75,7 +76,7 @@
       </section>
 
       <div id="avoid-section"></div>
-    </div>
+    </main>
 
     <button class="contact-btn" onclick="openContact()">Contact</button>
     <div class="contact-overlay" id="contact-overlay" onclick="closeContact(event)">
