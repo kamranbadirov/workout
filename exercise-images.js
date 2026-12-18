@@ -334,6 +334,16 @@ Object.assign(window.EXERCISE_IMAGES, {
   "QL Ball Release": { photo: "images/ai/ql-ball-release.jpg", credit: { by: "AI-generated (Gemini)" } },
   "Quadruped Thoracic Rotation": { photo: "images/ai/quadruped-thoracic-rotation.jpg", credit: { by: "AI-generated (Gemini)" } },
   "Prayer Stretch": { photo: "images/ai/prayer-stretch.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Shin Ball Release": { photo: "images/ai/shin-ball-release.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Seated Ankle Eversion Stretch": { photo: "images/ai/seated-ankle-eversion-stretch.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Ober Stretch (side-lying)": { photo: "images/ai/ober-stretch-side-lying.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Glute Ball Release": { photo: "images/ai/glute-ball-release.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Seated Ankle Inversion Stretch": { photo: "images/ai/seated-ankle-inversion-stretch.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Standing Shin Stretch": { photo: "images/ai/standing-shin-stretch.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "TFL Ball Release": { photo: "images/ai/tfl-ball-release.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Outer Shin Ball Release": { photo: "images/ai/outer-shin-ball-release.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Cross-Body Knee Pull": { photo: "images/ai/cross-body-knee-pull.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Toe-Pull Plantar Stretch": { photo: "images/ai/toe-pull-plantar-stretch.jpg", credit: { by: "AI-generated (Gemini)" } },
 });
 
 (function (K) {
