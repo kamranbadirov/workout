@@ -290,6 +290,17 @@ Object.assign(window.EXERCISE_IMAGES, {
   "Band Ankle Inversion": { photo: "images/ai/band-ankle-inversion.jpg", credit: { by: "AI-generated (Gemini)" } },
   "Single-Leg Squat (assisted)": { photo: "images/ai/single-leg-squat-assisted.jpg", credit: { by: "AI-generated (Gemini)" } },
   "Stir the Pot": { photo: "images/ai/stir-the-pot.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Couch Stretch": { photo: "images/ai/couch-stretch.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Quadruped Upper Neck Nod": { photo: "images/ai/quadruped-upper-neck-nod.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Neck Rotation Isometric": { photo: "images/ai/neck-rotation-isometric.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Upper Back Ball Release": { photo: "images/ai/upper-back-ball-release.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Standing Band Punch": { photo: "images/ai/standing-band-punch.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Cable or band serratus punch": { photo: "images/ai/standing-band-punch.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Quadruped Neck Rotation": { photo: "images/ai/quadruped-neck-rotation.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "90/90 Hip Stretch": { photo: "images/ai/90-90-hip-stretch.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Doorway Chest Stretch": { photo: "images/ai/doorway-chest-stretch.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Sleeper Stretch": { photo: "images/ai/sleeper-stretch.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Supine Chin Tuck Head Lift": { photo: "images/ai/supine-chin-tuck-head-lift.jpg", credit: { by: "AI-generated (Gemini)" } },
 });
 
 (function (K) {
