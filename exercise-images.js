@@ -265,6 +265,13 @@ Object.assign(window.EXERCISE_IMAGES, {
   "Lower-trap Y raise": { photo: "images/ai/prone-y-raise.jpg", credit: { by: "AI-generated (Gemini)" } },
   "Wall Angel": { photo: "images/ai/wall-angel.jpg", credit: { by: "AI-generated (Gemini)" } },
   "Wall Slide": { photo: "images/ai/wall-slide.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Ankle Alphabet": { photo: "images/ai/ankle-alphabet.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Band Ankle Eversion": { photo: "images/ai/band-ankle-eversion.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Bosu Balance Stand": { photo: "images/ai/bosu-balance-stand.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Prone T Raise": { photo: "images/ai/prone-t-raise.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Prone W Raise": { photo: "images/ai/prone-w-raise.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Scapular Dip": { photo: "images/ai/scapular-dip.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "YTW Raise": { photo: "images/ai/ytw-raise.jpg", credit: { by: "AI-generated (Gemini)" } },
 });
 
 (function (K) {
