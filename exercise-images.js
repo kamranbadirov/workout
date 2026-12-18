@@ -316,6 +316,13 @@ Object.assign(window.EXERCISE_IMAGES, {
   "Side-Lying Hip Abduction": { photo: "images/ai/side-lying-hip-abduction.jpg", credit: { by: "AI-generated (Gemini)" } },
   "Side-lying abduction (slow tempo)": { photo: "images/ai/side-lying-hip-abduction.jpg", credit: { by: "AI-generated (Gemini)" } },
   "Shallow Wall Sit": { photo: "images/ai/shallow-wall-sit.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Split Squat (slow)": { photo: "images/ai/split-squat-slow.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Split squats (short stride)": { photo: "images/ai/split-squat-slow.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Patellar Tracking Drill": { photo: "images/ai/patellar-tracking-drill.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "VMO Lunge (shallow)": { photo: "images/ai/vmo-lunge-shallow.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Step Down (controlled)": { photo: "images/ai/step-down-controlled.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Eccentric Step-Down": { photo: "images/ai/step-down-controlled.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "VMO Squeeze (towel under knee)": { photo: "images/ai/vmo-squeeze-towel-under-knee.jpg", credit: { by: "AI-generated (Gemini)" } },
 });
 
 (function (K) {
