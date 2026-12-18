@@ -696,9 +696,6 @@ html[data-theme="gentler"] .ex-card-frame figcaption {
   text-transform: none;
   letter-spacing: 0;
 }
-html[data-theme="gentler"] .ex-card-svg {
-  background: var(--tint);
-}
 html[data-theme="gentler"] .ex-peek {
   border-color: var(--line-strong);
   background: var(--surface);

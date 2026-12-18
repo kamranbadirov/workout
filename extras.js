@@ -61,20 +61,13 @@
     if (entry.photo) {
       return { kind: "photo", start: entry.photo, end: entry.end || null, credit: entry.credit || null };
     }
-    if (entry.svg && entry.svg.start && entry.svg.end) {
-      return { kind: "svg", viewBox: entry.svg.viewBox || "0 0 100 100", start: entry.svg.start, end: entry.svg.end };
-    }
     return null;
   };
 
   var card = null;
 
   function frameHtml(visual, which, label) {
-    var inner =
-      visual.kind === "photo"
-        ? '<img src="' + escapeAttr(visual[which]) + '" alt="' + label + ' position" loading="lazy" decoding="async" />'
-        : '<svg class="ex-card-drawing" viewBox="' + escapeAttr(visual.viewBox) + '" role="img" aria-label="' + label +
-          ' position">' + visual[which] + "</svg>";
+    var inner = '<img src="' + escapeAttr(visual[which]) + '" alt="' + label + ' position" loading="lazy" decoding="async" />';
     return '<figure class="ex-card-frame ex-card-' + visual.kind + '">' + inner + "<figcaption>" + label + "</figcaption></figure>";
   }
 

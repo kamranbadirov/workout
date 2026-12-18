@@ -1348,22 +1348,6 @@ html[data-theme="kinetic"] .logo {
   color: inherit;
 }
 
-.ex-card-svg {
-  background: transparent;
-  color: var(--text);
-}
-
-.ex-card-drawing {
-  display: block;
-  width: 100%;
-  height: 100%;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
 .ex-card-frame figcaption {
   position: absolute;
   left: 6px;
