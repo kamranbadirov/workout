@@ -827,6 +827,7 @@ function showLibraryTab(id) {
   try {
     localStorage.setItem(LIBRARY_TAB_KEY, id);
   } catch (e) {}
+  paintPillFade();
 }
 
 document.getElementById("library-tabs").addEventListener("click", function (e) {
