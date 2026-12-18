@@ -1866,11 +1866,18 @@ html[data-theme] .session-divider + .search-section {
 
 /* ─── LIBRARY PAGE ─────────────────────────────────────────────────────────── */
 
+.library .library-tool,
+html[data-theme] .library .library-tool {
+  margin-top: 28px;
+  padding: 20px 16px 16px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--text) 3%, var(--bg));
+}
+
 .library-session.hidden + .library-tool,
 html[data-theme] .library-session.hidden + .library-tool {
   margin-top: 0;
-  padding-top: 0;
-  border-top: none;
 }
 
 .library-session {
