@@ -310,6 +310,12 @@ Object.assign(window.EXERCISE_IMAGES, {
   "Rear Shoulder Ball Release": { photo: "images/ai/rear-shoulder-ball-release.jpg", credit: { by: "AI-generated (Gemini)" } },
   "Supine Neck Extension (towel roll)": { photo: "images/ai/supine-neck-extension-towel-roll.jpg", credit: { by: "AI-generated (Gemini)" } },
   "Suboccipital Ball Release": { photo: "images/ai/suboccipital-ball-release.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Sandbag Clean & Press": { photo: "images/ai/sandbag-clean-press.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Single-Leg Balance (eyes shut)": { photo: "images/ai/single-leg-balance-eyes-shut.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Prone Hip Extension": { photo: "images/ai/prone-hip-extension.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Side-Lying Hip Abduction": { photo: "images/ai/side-lying-hip-abduction.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Side-lying abduction (slow tempo)": { photo: "images/ai/side-lying-hip-abduction.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Shallow Wall Sit": { photo: "images/ai/shallow-wall-sit.jpg", credit: { by: "AI-generated (Gemini)" } },
 });
 
 (function (K) {
