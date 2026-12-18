@@ -617,6 +617,28 @@ body.landing header {
   }
 }
 
+@media (max-width: 639px) {
+  .landing-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 16px;
+    row-gap: 6px;
+  }
+
+  .landing-card .card-title,
+  .landing-card .card-desc {
+    grid-column: 1;
+    margin: 0;
+  }
+
+  .landing-card .card-arrow {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    margin: 0;
+  }
+}
+
 .landing-card:hover {
   border-color: var(--accent);
 }
