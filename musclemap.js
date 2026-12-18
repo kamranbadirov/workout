@@ -715,7 +715,7 @@
     function paintLabel() {
       var parts = [];
       if (state.selected) parts.push(info(state.selected).name);
-      else if (isZoomed() && state.region) parts.push(REGIONS[state.region] || state.region);
+      else if (isZoomed() && state.region && state.region !== "free") parts.push(REGIONS[state.region] || state.region);
       if (!parts.length) {
         label.textContent = "";
         label.hidden = true;
