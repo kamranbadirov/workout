@@ -62,10 +62,10 @@
       id="contact-overlay"
       onclick="closeContact(event)"
     >
-      <div class="contact-modal">
+      <div class="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-title">
         <div class="contact-header">
-          <span class="contact-title">Get in touch</span>
-          <button class="contact-close" onclick="closeContact()">×</button>
+          <span class="contact-title" id="contact-title">Get in touch</span>
+          <button type="button" class="contact-close" onclick="closeContact()" aria-label="Close">×</button>
         </div>
         <form id="contact-form" onsubmit="submitContact(event)">
           <input
@@ -78,21 +78,24 @@
             class="contact-input"
             type="text"
             name="name"
+            aria-label="Your name"
             placeholder="your name"
             required
-            autocomplete="off"
+            autocomplete="name"
           />
           <input
             class="contact-input"
             type="email"
             name="email"
+            aria-label="Your email"
             placeholder="your email"
             required
-            autocomplete="off"
+            autocomplete="email"
           />
           <textarea
             class="contact-input contact-textarea"
             name="message"
+            aria-label="Message"
             placeholder="message"
             required
           ></textarea>
@@ -114,9 +117,15 @@
       updateClock();
       setInterval(updateClock, 10000);
 
+      var contactOpener = null;
+
       function openContact() {
+        contactOpener = document.activeElement;
         document.getElementById("contact-overlay").classList.add("open");
+        var first = document.querySelector("#contact-form .contact-input");
+        if (first) first.focus();
       }
+
       function closeContact(e) {
         if (
           !e ||
@@ -124,8 +133,37 @@
           !e.target.closest
         ) {
           document.getElementById("contact-overlay").classList.remove("open");
+          if (contactOpener && contactOpener.focus) contactOpener.focus();
         }
       }
+
+      document.addEventListener("keydown", function (e) {
+        if (!document.getElementById("contact-overlay").classList.contains("open")) return;
+        if (e.key === "Escape") {
+          closeContact();
+          return;
+        }
+        if (e.key !== "Tab") return;
+        var items = Array.prototype.filter.call(
+          document.querySelectorAll(".contact-modal button, .contact-modal input, .contact-modal textarea"),
+          function (el) { return !el.disabled && el.type !== "hidden" && el.offsetParent !== null; }
+        );
+        if (!items.length) {
+          e.preventDefault();
+          return;
+        }
+        var first = items[0];
+        var last = items[items.length - 1];
+        var inside = document.querySelector(".contact-modal").contains(document.activeElement);
+        if (!inside || (e.shiftKey && document.activeElement === first)) {
+          e.preventDefault();
+          (e.shiftKey && inside ? last : first).focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      });
+
       async function submitContact(e) {
         e.preventDefault();
         var form = document.getElementById("contact-form");
