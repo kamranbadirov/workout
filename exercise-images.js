@@ -280,6 +280,16 @@ Object.assign(window.EXERCISE_IMAGES, {
   "Heel-to-Toe Walk": { photo: "images/ai/heel-to-toe-walk.jpg", credit: { by: "AI-generated (Gemini)" } },
   "Heel Walk": { photo: "images/ai/heel-walk.jpg", credit: { by: "AI-generated (Gemini)" } },
   "Tibialis Raise": { photo: "images/ai/tibialis-raise.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "McGill Curl-Up": { photo: "images/ai/mcgill-curl-up.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Heel Raise with Toe Towel": { photo: "images/ai/heel-raise-with-toe-towel.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Short Foot": { photo: "images/ai/short-foot.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Deep Neck Flexor Activation": { photo: "images/ai/deep-neck-flexor-activation.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Thoracic Extension (foam roller)": { photo: "images/ai/thoracic-extension-foam-roller.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Copenhagen Plank": { photo: "images/ai/copenhagen-plank.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Y-Balance Reach": { photo: "images/ai/y-balance-reach.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Band Ankle Inversion": { photo: "images/ai/band-ankle-inversion.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Single-Leg Squat (assisted)": { photo: "images/ai/single-leg-squat-assisted.jpg", credit: { by: "AI-generated (Gemini)" } },
+  "Stir the Pot": { photo: "images/ai/stir-the-pot.jpg", credit: { by: "AI-generated (Gemini)" } },
 });
 
 (function (K) {
